@@ -447,7 +447,7 @@
       <p class="role">Sophomore data analytics &amp; AI major who likes turning raw data into decisions worth arguing about, using Python, SQL, and Power BI.</p>
       <p class="bio">I like projects that start with a real question instead of a clean dataset. I also work as a warehouse and sales associate at Best Buy, which is a big part of why I'm drawn to retail and operations analytics specifically, alongside financial operations and research.</p>
 
-      <p class="bio">Two most recent builds: the <a class="inline-link" href="#projects">NBA Trade Impact Analysis</a> pulls live stats through a July 2026 trade and argues both sides of whether Boston's deal actually made sense, and the <a class="inline-link" href="#m340i">M340i Deal Checker</a> is a fair-price tool I built for my favorite car after getting tired of guessing whether a listing was actually a good deal.</p>
+      <p class="bio">My latest build is <a class="inline-link" href="#projects">Brewed</a>, a personal assistant that reads my LinkedIn, email, and recruiting inbox every morning and tells me who needs a reply and what's due — about 20 people have tried it so far, that number's climbing, and I'm still actively building it out. Before that: the <a class="inline-link" href="#projects">NBA Trade Impact Analysis</a> pulls live stats through a July 2026 trade and argues both sides of whether Boston's deal actually made sense, and the <a class="inline-link" href="#m340i">M340i Deal Checker</a> is a fair-price tool I built for my favorite car after getting tired of guessing whether a listing was actually a good deal.</p>
 
       <p class="bio">In my free time, I'm probably watching basketball or old soccer highlights, and trying new coffee spots.</p>
 
@@ -494,6 +494,24 @@
       <h2 class="section-title">Projects</h2>
     </div>
     <div class="projects">
+
+      <div class="card live">
+        <div class="card-top">
+          <h3>Brewed</h3>
+          <span class="status live">Live</span>
+        </div>
+        <p class="desc">My second brain for recruiting season. I kept losing track of who I owed a reply to and which coffee chats were going cold, so I built a personal assistant that runs every morning before 6:30am. It reads my LinkedIn messages, school email, and recruiting emails, then uses Claude to work out what needs a reply, what to attend, and what to do by when, and sends me a short briefing by email and phone push. About 20 people have tried it so far, that number keeps climbing, and I'm still actively building it out.</p>
+        <p class="tags">Python, Claude API, Gmail API, Supabase (Postgres), Streamlit, GitHub Actions</p>
+        <ul class="findings">
+          <li>Daily pipeline on GitHub Actions: Gmail in, Claude triage with JSON validation, de-duplicated tasks stored in Supabase, briefing out by email and phone push (ntfy)</li>
+          <li>A 0–100 warmth score for every contact, plus a Brain graph showing which connections are warm and who to reach out to next</li>
+          <li>An application tracker that matches emails to applications, plus an internship Finder that scores listings against my profile and flags people I already know at each company</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://getbrewed.streamlit.app" target="_blank" rel="noopener">Open the app →</a>
+          <a href="https://github.com/IsaiahBomfim/second-brain" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
 
       <div class="card live">
         <div class="card-top">
