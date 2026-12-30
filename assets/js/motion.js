@@ -105,8 +105,8 @@
     draw() {
       all('[data-draw]').forEach(chart => {
         gsap.timeline({ defaults: { ease: 'none' },
-          scrollTrigger: { trigger: chart.closest('[data-scene]') || chart, scrub: .4, invalidateOnRefresh: true,
-            ...during(chart, 0, .4, 'top 75%', 'top 25%') } })
+          scrollTrigger: { trigger: chart.closest('.stack-item, [data-scene]') || chart, scrub: .4, invalidateOnRefresh: true,
+            ...during(chart, 0, +chart.dataset.draw || .4, 'top 75%', 'top 25%') } })
           .fromTo(chart.querySelectorAll('[data-draw-wipe]'), { clipPath: 'inset(-5% 100% -5% 0%)' }, { clipPath: 'inset(-5% -1% -5% 0%)', duration: 1 })
           .fromTo(chart.querySelectorAll('[data-draw-note]'), { opacity: 0 }, { opacity: 1, duration: .2 });
       });

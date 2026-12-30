@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/brewed.css">
 <link rel="stylesheet" href="assets/css/m340i.css">
+<link rel="stylesheet" href="assets/css/nba.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
@@ -159,6 +160,7 @@
       <div class="demo">
         <h3>Look around with made-up data</h3>
         <div><a class="btn" href="https://getbrewed.streamlit.app/?demo=1" target="_blank" rel="noopener" aria-describedby="demo-note">Try the demo</a>
+          <a class="btn btn-story" href="https://isaiahbomfim.github.io/brewed/">See the full story</a>
           <p class="demo-note" id="demo-note">You'll need to sign in with Google. The <a href="second-brain-privacy.html">privacy policy</a> says what the demo saves.</p></div>
       </div>
       <p class="made-with">Built with Python, the Claude API, the Gmail API, Supabase (Postgres), Streamlit and GitHub Actions.</p>
@@ -230,7 +232,91 @@
     </div>
   </section>
 
-  <section class="todo" id="nba"><div class="wrap"><h2>NBA Trade Impact</h2><p>Placeholder. Built in step 5.</p></div></section>
+  <!-- Numbers come from data/nba_trade.db in the celtics-trade repo (four seasons before the trade). -->
+  <section class="chapter project nba" id="nba">
+    <h2 class="chapter-title slide" data-slide><span class="slide-line">NBA Trade Impact</span></h2>
+    <div class="wrap">
+      <div class="chapter-lede">
+        <p class="big">In July 2026, Boston traded Jaylen Brown to Philadelphia for Paul George and four draft picks. I wanted to know whether it made sense, using real stats instead of takes.</p>
+        <p class="side">I pulled four seasons of NBA data, from 2022-23 to 2025-26. Everything here is from before the trade.</p>
+      </div>
+    </div>
+
+    <div class="scene short" data-scene><div class="scene-stage"><div class="wrap">
+      <div class="swing-head">
+        <h3>George's teams were better with him on the floor. Brown's weren't.</h3>
+        <p>The change in a team's point margin per 100 possessions when each player was on the court instead of off it.</p>
+      </div>
+      <figure class="swing" data-draw=".75">
+        <ul class="key"><li class="brown">Jaylen Brown</li><li class="george">Paul George</li></ul>
+        <ol data-draw-wipe>
+          <li><span class="pair"><span class="bar-v brown neg" style="--v:3.7"><i></i><b><span class="sr">Jaylen Brown: </span>−3.7</b></span><span class="bar-v george" style="--v:6.6"><i></i><b><span class="sr">Paul George: </span>+6.6</b></span></span><span class="season">2022-23</span></li>
+          <li><span class="pair"><span class="bar-v brown neg" style="--v:8"><i></i><b><span class="sr">Jaylen Brown: </span>−8</b></span><span class="bar-v george" style="--v:15.2"><i></i><b><span class="sr">Paul George: </span>+15.2</b></span></span><span class="season">2023-24</span></li>
+          <li><span class="pair"><span class="bar-v brown neg" style="--v:0.2"><i></i><b><span class="sr">Jaylen Brown: </span>−0.2</b></span><span class="bar-v george" style="--v:4.2"><i></i><b><span class="sr">Paul George: </span>+4.2</b></span></span><span class="season">2024-25</span></li>
+          <li><span class="pair"><span class="bar-v brown neg" style="--v:4.1"><i></i><b><span class="sr">Jaylen Brown: </span>−4.1</b></span><span class="bar-v george" style="--v:5.3"><i></i><b><span class="sr">Paul George: </span>+5.3</b></span></span><span class="season">2025-26</span></li>
+        </ol>
+      </figure>
+      <p class="chart-note">This mostly reflects the rest of the team, so it isn't proof on its own. Brown's Celtics were strong even when he sat.</p>
+    </div></div></div>
+
+    <div class="wrap">
+      <ol class="stack" data-stack>
+        <li class="stack-item"><article class="stack-card c-paint">
+          <div class="card-copy"><h3>Boston already had trouble getting to the paint</h3>
+            <div><p>The Celtics took the smallest share of their shots in the paint of any team, three seasons in a row. The season before that, they were 27th of 30.</p></div></div>
+          <div class="card-pic"><figure class="paint" data-draw>
+            <div class="paint-plot" role="img" aria-label="Share of shots taken in the paint. Boston went from 44% in 2022-23 to 43%, 38% and 41% in 2025-26. The league average went from 49% to 48%.">
+              <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" stroke="#d9e2dc" d="M0 200H1000"/><path vector-effect="non-scaling-stroke" stroke="#d9e2dc" d="M0 600H1000"/><path vector-effect="non-scaling-stroke" stroke="#d9e2dc" d="M0 1000H1000"/></svg>
+              <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" data-draw-wipe><path vector-effect="non-scaling-stroke" stroke="#7d9087" stroke-width="2.5" d="M0 223 L333 229 L667 276 L1000 263"/><path vector-effect="non-scaling-stroke" stroke="#0f7a4f" stroke-width="4" d="M0 444 L333 486 L667 690 L1000 563"/></svg>
+              <span class="tick y" style="top:20%">50%</span><span class="tick y" style="top:60%">40%</span><span class="tick y" style="top:100%">30%</span><span class="tick x" style="left:0%">2022-23</span><span class="tick x" style="left:100%">2025-26</span>
+              <span class="lab" style="right:0;top:11%;color:#4c6459" data-draw-note>League average 48%</span>
+              <span class="lab" style="right:0;top:74%" data-draw-note>Boston 41%</span>
+            </div>
+            <figcaption>Share of shots taken in the paint</figcaption></figure></div>
+        </article></li>
+
+        <li class="stack-item"><article class="stack-card c-mix">
+          <div class="card-copy"><h3>George won't fix that</h3>
+            <div><p>Half of Brown's shots came in the paint. For George it's about a quarter, and half of his are threes. My Power BI report projects what Boston's shots look like with his in place of Brown's.</p>
+            <p class="fine">2025-26 season, half-court shots only.</p></div></div>
+          <div class="card-pic"><div><ul class="key"><li class="brown">Brown</li><li class="george">George</li></ul><ul class="mix">
+            <li><h4>In the paint</h4>
+              <div class="brown"><i style="--v:50.1"></i><b><span class="sr">Brown: </span>50%</b></div>
+              <div class="george"><i style="--v:26.7"></i><b><span class="sr">George: </span>27%</b></div></li>
+            <li><h4>Mid-range</h4>
+              <div class="brown"><i style="--v:23.7"></i><b><span class="sr">Brown: </span>24%</b></div>
+              <div class="george"><i style="--v:23.6"></i><b><span class="sr">George: </span>24%</b></div></li>
+            <li><h4>Threes</h4>
+              <div class="brown"><i style="--v:26.2"></i><b><span class="sr">Brown: </span>26%</b></div>
+              <div class="george"><i style="--v:49.7"></i><b><span class="sr">George: </span>50%</b></div></li>
+          </ul></div></div>
+        </article></li>
+      </ol>
+
+      <div class="sides">
+        <h3>So was it a good trade?</h3>
+        <div>
+          <section><h4>The case for it</h4><ul>
+            <li>George's on/off number was positive in all four seasons, on two different teams.</li>
+            <li>Boston drops about $69M to $126M in salary after 2026-27, depending on whether George picks up his 2027-28 option.</li>
+            <li>Two first-round picks and two second-round picks came back with him.</li>
+          </ul></section>
+          <section><h4>The case against it</h4><ul>
+            <li>It moves the team further toward outside shooting when its weak spot is the paint.</li>
+            <li>George played 41 and 37 games in the last two seasons. Brown played 63 and 71.</li>
+            <li>Brown is the bigger scorer: 28.7 points a game last season, against 17.3 for George.</li>
+          </ul></section>
+        </div>
+      </div>
+
+      <div class="project-end">
+        <p>Built with Python, nba_api, SQLite, SQL and Power BI. Salary figures come from published reports, listed with their sources in the project's data.</p>
+        <a class="btn btn-go" href="https://github.com/IsaiahBomfim/celtics-trade" target="_blank" rel="noopener">See the project on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New project? Copy _templates/project-chapter.html to here. -->
   </div>
 
   <section class="todo" id="about"><div class="wrap"><h2>About</h2><p>Placeholder. Built in step 6.</p></div></section>

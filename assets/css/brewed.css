@@ -40,8 +40,10 @@
 .demo h3{font-size:clamp(1.85rem,4.4vw,4rem);line-height:1.02;letter-spacing:-.03em;font-weight:750}
 .demo .btn{background:var(--espresso);color:var(--milk);font-size:1.125rem;min-height:58px;padding-inline:34px}
 .demo .btn:hover{background:#5f4a42}
+.demo .btn-story{margin-left:6px;background:transparent;color:var(--espresso);border-color:var(--espresso)}
+.demo .btn-story:hover{background:var(--espresso);color:var(--milk)}
 .demo-note{max-width:36ch;margin-top:12px;font-size:.9688rem}
-@media (max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.demo .btn{margin:0 6px 10px 0}}
 @media (max-width:820px){.phone{aspect-ratio:auto;height:330px;padding-top:30px}.push{margin-top:22px}.jobs{gap:10px}.jobs li{padding:12px 16px}.jobs .know{margin-top:4px;padding-top:6px}.zoom-inner.warm-list{padding-block:4px}.warm-list ul{gap:4px}.draft{font-size:1rem;line-height:1.5}.draft ul{margin-top:14px;padding-top:14px}}
 .made-with{margin-top:clamp(32px,4vw,56px);padding-top:18px;border-top:2px solid #391914}
 
@@ -49,7 +51,7 @@
 :root{--sb-bg:#1e1411;--sb-text:#f2efe9;--sb-text-secondary:#bdb49c;--sb-font:"Archivo",system-ui,sans-serif;--sb-warmth-hot:#d9532c;--sb-warmth-warm:#e0a030;--sb-warmth-cooling:#5e9c8f;--sb-warmth-cold:#5b87b5;--sb-warmth-frozen:#a39a90}
 .brain{--middle:68% 50%;margin-top:clamp(56px,8vw,120px);background:var(--sb-bg);color:var(--sb-text)}
 .brain .scene-stage{padding-block:28px;background:linear-gradient(var(--sb-bg),transparent 25% 72%,var(--sb-bg)),radial-gradient(circle at var(--middle),#45431f,var(--sb-bg) max(56vh,40vw))}
-.brain .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px 48px;align-items:center}
+.brain .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px 48px;align-items:center}
 .brain h3{font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:1;font-weight:750;letter-spacing:-.03em}
 .brain p{margin-top:20px;max-width:36ch;font-size:clamp(1.0625rem,1.5vw,1.3rem);line-height:1.5}
 .graph{aspect-ratio:1;justify-self:center;width:min(100%,calc(100vh - 140px))}

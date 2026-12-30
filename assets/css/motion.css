@@ -10,7 +10,8 @@
    Highlight zoom     [data-zoom] > .zoom-inner containing one [data-zoom-target]
                       (data-zoom="1.8" sets how far it zooms; the default is 1.35)
    Pinned scene       [data-scene] > .scene-stage. A chart or zoom inside plays while it's held.
-   Chart drawing      [data-draw] containing [data-draw-wipe] (revealed left to right)
+                      Add class "short" when there's only a chart.
+   Chart drawing      [data-draw] (data-draw=".75": done 75% through its scene) containing [data-draw-wipe] (revealed left to right)
                       and any [data-draw-note] (fades in once the line is drawn)             */
 
 /* ---- drifting columns ---- */
@@ -50,4 +51,6 @@
 
 /* ---- pinned scene ---- */
 .motion .scene.is-pinned{height:320vh}
+.motion .scene.short.is-pinned{height:220vh}
 .motion .scene.is-pinned .scene-stage{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+.scene-stage>.wrap{width:100%}

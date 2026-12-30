@@ -1,0 +1,40 @@
+<!-- PROJECT CHAPTER TEMPLATE
+     1. Copy the <section> below into index.html, after the last project and inside <div id="projects">.
+     2. Change id="my-project" and the four colours in style="...". Keep --fg and --soft easy to read on --bg.
+     3. Replace every [bracketed] part. Delete any block you don't need; each one works alone.
+     4. The animations run by themselves. Other pieces (pinned scenes, chart drawing, highlight
+        zoom) are listed at the top of assets/css/motion.css, with real examples in index.html.
+     This folder starts with an underscore, so GitHub Pages doesn't publish it. -->
+
+  <section class="chapter project" id="my-project" style="--bg:#23304f;--fg:#f3f5fb;--soft:#c3cde4;--rule:#4a5a82">
+    <h2 class="chapter-title slide" data-slide><span class="slide-line">[Project name]</span></h2>
+    <div class="wrap">
+      <div class="chapter-lede">
+        <p class="big">[The problem you had, and what you built to solve it. Two sentences.]</p>
+        <p class="side">[Where the data came from, or who uses it.]</p>
+      </div>
+
+      <!-- Story cards. Copy a whole <li> to add one. -->
+      <ol class="stack" data-stack>
+        <li class="stack-item"><article class="stack-card" style="--card:#f3f5fb;--on-card:#1a2440;--pic:#d5dcee">
+          <div class="card-copy"><h3>[What you found, as a sentence]</h3>
+            <p>[One or two sentences that explain it.]</p></div>
+          <div class="card-pic"><img src="assets/img/my-picture.png" alt="[What the picture shows]" width="800" height="600" loading="lazy" style="height:auto;border-radius:12px"></div>
+        </article></li>
+        <li class="stack-item"><article class="stack-card" style="--card:#151e36;--on-card:#f3f5fb;--pic:#0f1729">
+          <div class="card-copy"><h3>[The next thing you found]</h3>
+            <p>[One or two sentences that explain it.]</p></div>
+          <div class="card-pic"><img src="assets/img/my-other-picture.png" alt="[What the picture shows]" width="800" height="600" loading="lazy" style="height:auto;border-radius:12px"></div>
+        </article></li>
+      </ol>
+
+      <!-- One wide picture. -->
+      <figure class="shot"><img src="assets/img/my-wide-picture.png" alt="[What the picture shows]" width="1600" height="800" loading="lazy">
+        <figcaption>[Caption]</figcaption></figure>
+
+      <div class="project-end">
+        <p>Built with [tools]. [Anything it can't do, or that a reader should know.]</p>
+        <a class="btn btn-solid" href="[link]">[See the project]</a>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,51 @@
+/* NBA Trade Impact chapter. Brown is orange and George is blue in every chart. */
+.nba{--bg:#0f4a33;--fg:#f4f1e6;--soft:#bcd6c8;--panel:#0a3626;--rule:#2f6a50;--brown:#ffab57;--george:#8ccfff}
+.nba .btn-go{background:var(--fg);color:#0a3626;font-size:1.125rem;min-height:58px;padding-inline:34px}
+.nba .btn-go:hover{background:#cfe6da}
+.key{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.key li{display:flex;align-items:center;gap:8px}
+.key li::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.brown{--c:var(--brown)}.george{--c:var(--george)}
+
+/* on/off chart: 16 points above the zero line, 10 below */
+.swing-head{margin-bottom:clamp(14px,2.4vh,28px)}
+.swing-head h3{font-size:clamp(1.7rem,3.6vw,3.4rem);line-height:1.04;font-weight:750;letter-spacing:-.028em;max-width:32ch}
+.swing-head p{margin-top:12px;max-width:66ch;color:var(--soft)}
+.swing{margin:0;padding:22px clamp(14px,2vw,28px) 18px;background:var(--panel);border-radius:24px}
+.swing ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.swing ol::before{content:"";position:absolute;left:0;right:0;top:calc(var(--h)*16/26);height:1px;background:var(--soft)}
+.swing{--h:clamp(230px,44vh,460px)}
+.swing ol li{display:grid;grid-template-rows:var(--h) auto;text-align:center}
+.swing .pair{position:relative;display:flex;justify-content:center;gap:clamp(4px,.6vw,10px)}
+.swing .bar-v{position:relative;width:clamp(26px,4vw,52px)}
+.swing .bar-v i{position:absolute;left:0;right:0;height:max(2px,calc(var(--h)*var(--v)/26));background:var(--c);bottom:calc(var(--h)*10/26);border-radius:4px 4px 0 0}
+.swing .bar-v.neg i{bottom:auto;top:calc(var(--h)*16/26);border-radius:0 0 4px 4px}
+.swing .bar-v b{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h)*(10 + var(--v))/26 + 5px);line-height:1;white-space:nowrap;font-size:clamp(.875rem,1.3vw,1.125rem)}
+.swing .bar-v.neg b{bottom:auto;top:calc(var(--h)*(16 + var(--v))/26 + 7px)}
+.swing .season{padding-top:10px;color:var(--soft);font-size:.9375rem}
+.chart-note{margin-top:12px;color:var(--soft);font-size:.9375rem;max-width:84ch}
+
+/* cards */
+.c-paint{--card:var(--fg);--on-card:#0a3626;--pic:#fff}
+.c-mix{--card:#0a3626;--on-card:var(--fg);--pic:#072a1d}
+.nba .card-copy .fine{margin-top:12px;font-size:.9375rem;opacity:.9}
+.paint{margin:0;width:100%}
+.paint-plot{position:relative;height:clamp(230px,40vh,380px);margin:8px 8px 34px 44px;color:#0a3626}
+.paint-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.paint-plot path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.paint-plot .tick{color:#4c6459}
+.paint-plot .lab{position:absolute;font-weight:700;line-height:1.2}
+.mix{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,3vh,30px);width:100%}
+.mix h4{margin:0 0 6px;font-size:1.0625rem;font-weight:600}
+.mix div{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;gap:10px;align-items:center;margin-top:4px}
+.mix i{display:block;height:24px;width:calc(var(--v)*1.8%);background:var(--c);border-radius:0 4px 4px 0}
+.mix b{font-size:1.25rem;line-height:1;text-align:right}
+
+/* both sides */
+.sides{margin-top:clamp(56px,8vw,120px)}
+.sides h3{font-size:clamp(1.85rem,4.4vw,4rem);line-height:1.02;font-weight:750;letter-spacing:-.03em}
+.sides>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 72px;margin-top:32px}
+.sides h4{margin:0;padding-bottom:12px;border-bottom:2px solid var(--fg);font-size:1.375rem;line-height:1.2}
+.sides ul{list-style:none;margin:0;padding:0}
+.sides li{padding-block:16px;border-bottom:1px solid var(--rule)}
+@media (max-width:820px){.sides>div{grid-template-columns:minmax(0,1fr)}.swing{border-radius:18px;padding-inline:8px}.swing-head p{font-size:.9688rem;line-height:1.45}.chart-note{line-height:1.4}.paint-plot{height:210px}.mix{gap:14px}.mix i{height:20px}}
