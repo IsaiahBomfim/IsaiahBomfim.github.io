@@ -7,7 +7,11 @@
    Sliding title      [data-slide] > .slide-line
    Section tint       [data-tint="#hex"] on a section
    Stacked cards      [data-stack] > .stack-item > .stack-card
-   Highlight zoom     [data-zoom] > .zoom-inner containing one [data-zoom-target]            */
+   Highlight zoom     [data-zoom] > .zoom-inner containing one [data-zoom-target]
+                      (data-zoom="1.8" sets how far it zooms; the default is 1.35)
+   Pinned scene       [data-scene] > .scene-stage. A chart or zoom inside plays while it's held.
+   Chart drawing      [data-draw] containing [data-draw-wipe] (revealed left to right)
+                      and any [data-draw-note] (fades in once the line is drawn)             */
 
 /* ---- drifting columns ---- */
 .drift{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-inline:14px}
@@ -43,3 +47,7 @@
 [data-zoom-target]{outline:3px solid var(--zoom,#d9532c);outline-offset:3px;border-radius:8px}
 .motion .zoom.is-live [data-zoom-target]{outline-color:transparent}
 .zoom-box{position:absolute;left:0;top:0;border:3px solid var(--zoom,#d9532c);border-radius:10px;pointer-events:none}
+
+/* ---- pinned scene ---- */
+.motion .scene.is-pinned{height:320vh}
+.motion .scene.is-pinned .scene-stage{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr);align-content:center}

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The deal checker used to live at /#m340i. Keep old links working. -->
+<script>if(location.hash==="#m340i")location.replace("m340i-deal-checker.html")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isaiah Bomfim</title>
 <meta name="description" content="Isaiah Bomfim, data analytics and AI student at Bentley University. Projects include Brewed, an NBA trade impact analysis and a BMW M340i pricing tool.">
@@ -19,10 +21,12 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/brewed.css">
+<link rel="stylesheet" href="assets/css/m340i.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
 <script defer src="assets/js/motion.js"></script>
+<script defer src="assets/js/m340i.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -149,7 +153,70 @@
     </div>
   </section>
 
-  <section class="todo" id="m340i"><div class="wrap"><h2>M340i Deal Checker</h2><p>Placeholder. Built in step 4.</p></div></section>
+  <!-- Every number and curve in this chapter comes from MODEL in assets/js/m340i.js. -->
+  <section class="chapter m340i" id="deal-checker">
+    <h2 class="chapter-title slide" data-slide><span class="slide-line">M340i Deal Checker</span></h2>
+    <div class="wrap">
+      <div class="chapter-lede">
+        <p class="big">The BMW M340i is my favorite car, and I got tired of guessing whether a listing was actually a good deal. So I built a tool that estimates a fair price and checks the asking price against it.</p>
+        <p class="side">It's a regression fit on 213 active listings for 2020 to 2022 cars. It looks at mileage, model year, drivetrain and number of options.</p>
+      </div>
+    </div>
+
+    <div class="scene" data-scene><div class="scene-stage"><div class="wrap">
+      <div class="price-head">
+        <h3>Every 10,000 miles takes about 5% off the price</h3>
+        <p>The line is the model's estimate for a 2021 M340i xDrive with 5 extra options. It isn't a plot of real listings.</p>
+      </div>
+      <figure class="price-chart" data-draw>
+        <div class="zoom" data-zoom="1.8"><div class="zoom-inner price-zoom">
+          <div class="price-plot" data-price-plot>
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="grid" vector-effect="non-scaling-stroke" d="M0 1000.0H1000"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 666.7H1000"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 333.3H1000"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 0.0H1000"/></svg>
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Line chart of the model's price estimate, falling from $52,741 at 10,000 miles to $33,869 at 90,000 miles. The numbers are in the table below." data-draw-wipe><path class="band" d="M0 163.4 L50 201.9 L100 239.6 L150 276.4 L200 312.5 L250 347.7 L300 382.2 L350 415.9 L400 448.8 L450 481.1 L500 512.6 L550 543.5 L600 573.7 L650 603.2 L700 632.1 L750 660.3 L800 687.9 L850 714.9 L900 741.4 L950 767.2 L1000 792.5 L1000 949.6 L950 924.3 L900 898.4 L850 872.0 L800 845.0 L750 817.4 L700 789.1 L650 760.3 L600 730.7 L550 700.6 L500 669.7 L450 638.2 L400 605.9 L350 572.9 L300 539.2 L250 504.8 L200 469.5 L150 433.5 L100 396.7 L50 359.0 L0 320.5Z"/><path class="curve" vector-effect="non-scaling-stroke" d="M0 242.0 L50 280.5 L100 318.1 L150 355.0 L200 391.0 L250 426.2 L300 460.7 L350 494.4 L400 527.4 L450 559.6 L500 591.2 L550 622.0 L600 652.2 L650 681.7 L700 710.6 L750 738.8 L800 766.5 L850 793.5 L900 819.9 L950 845.7 L1000 871.0"/></svg>
+            <span class="tick y" style="top:0.0%">$60K</span><span class="tick y" style="top:33.3%">$50K</span><span class="tick y" style="top:66.7%">$40K</span><span class="tick y" style="top:100.0%">$30K</span>
+            <span class="tick x" style="left:0%">10K</span><span class="tick x" style="left:25%">30K</span><span class="tick x" style="left:50%">50K</span><span class="tick x" style="left:75%">70K</span><span class="tick x" style="left:100%">90K mi</span>
+            <div class="miss" data-zoom-target data-draw-note><p><b>About 6%</b>average error<br>($2,356)</p><i></i></div>
+          </div>
+        </div></div>
+        <figcaption class="price-note">Shaded area: the estimate plus or minus the average error, measured on listings the model hadn't seen.</figcaption>
+      </figure>
+    </div></div></div>
+
+    <div class="wrap">
+      <details class="price-table"><summary>See the numbers as a table</summary>
+        <table><caption>Model estimates for a 2021 M340i xDrive with 5 extra options</caption>
+          <thead><tr><th scope="col">Miles</th><th scope="col">Estimate</th><th scope="col">With average error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10,000</th><td>$52,741</td><td>$50,385 to $55,097</td></tr>
+            <tr><th scope="row">20,000</th><td>$49,901</td><td>$47,545 to $52,257</td></tr>
+            <tr><th scope="row">30,000</th><td>$47,213</td><td>$44,857 to $49,569</td></tr>
+            <tr><th scope="row">40,000</th><td>$44,671</td><td>$42,315 to $47,027</td></tr>
+            <tr><th scope="row">50,000</th><td>$42,265</td><td>$39,909 to $44,621</td></tr>
+            <tr><th scope="row">60,000</th><td>$39,989</td><td>$37,633 to $42,345</td></tr>
+            <tr><th scope="row">70,000</th><td>$37,835</td><td>$35,479 to $40,191</td></tr>
+            <tr><th scope="row">80,000</th><td>$35,797</td><td>$33,441 to $38,153</td></tr>
+            <tr><th scope="row">90,000</th><td>$33,869</td><td>$31,513 to $36,225</td></tr>
+          </tbody></table>
+      </details>
+
+      <div class="verdicts">
+        <h3>Then it gives the asking price a verdict</h3>
+        <p>Say that same car has 50,000 miles and is listed at $39,500. The model expects $42,265, so the price is 6.5% under the estimate.</p>
+        <ol>
+          <li class="v1"><b>Excellent deal</b><span>12% or more under</span></li>
+          <li class="v2 here"><b>Good deal</b><span>6% to 12% under</span></li>
+          <li class="v3"><b>Fair price</b><span>Within 6%</span></li>
+          <li class="v4"><b>Priced a bit high</b><span>6% to 12% over</span></li>
+          <li class="v5"><b>Overpriced</b><span>12% or more over</span></li>
+        </ol>
+      </div>
+
+      <div class="deal-end">
+        <p>It can't see condition, accident history or service records, so I use it to screen listings, not to pick a car. Built with JavaScript, a regression model and listing data from the Visor API.</p>
+        <a class="btn btn-go" href="m340i-deal-checker.html">Check a listing</a>
+      </div>
+    </div>
+  </section>
 
   <section class="todo" id="nba"><div class="wrap"><h2>NBA Trade Impact</h2><p>Placeholder. Built in step 5.</p></div></section>
   </div>

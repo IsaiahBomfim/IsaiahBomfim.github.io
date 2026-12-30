@@ -1,13 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=index.html#m340i">
-<link rel="canonical" href="index.html#m340i">
-<title>M340i Deal Checker — Isaiah Bomfim</title>
-<script>location.replace('index.html#m340i');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M340i Deal Checker | Isaiah Bomfim</title>
+<meta name="description" content="Estimate a fair price for a used 2020 to 2022 BMW M340i and check a listing against it.">
+<link rel="canonical" href="https://isaiahbomfim.github.io/m340i-deal-checker.html">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="M340i Deal Checker">
+<meta property="og:description" content="Estimate a fair price for a used 2020 to 2022 BMW M340i and check a listing against it.">
+<meta property="og:image" content="https://isaiahbomfim.github.io/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isaiahbomfim.github.io/m340i-deal-checker.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..118,400..800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/m340i.css">
+<script defer src="assets/js/motion.js"></script>
+<script defer src="assets/js/m340i.js"></script>
 </head>
 <body>
-<p>The M340i Deal Checker moved — <a href="index.html#m340i">continue to it here</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav-name" href="index.html#top">Isaiah <span>Bomfim</span></a>
+  <nav class="nav-links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#resume">Resume</a><a href="index.html#contact">Contact</a></nav>
+  <span class="btn btn-soon">Resume (<span class="wide">coming&nbsp;</span>soon)</span>
+  <details class="nav-menu"><summary>Menu</summary><nav class="nav-links" aria-label="Menu"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#resume">Resume</a><a href="index.html#contact">Contact</a></nav></details>
+</header>
+<main id="main" class="m340i tool"><div class="wrap">
+  <a class="back" href="index.html#deal-checker">Back to the story behind it</a>
+  <h1>M340i Deal Checker</h1>
+  <p class="tool-intro">Estimate a fair price for a used 2020 to 2022 BMW M340i, then check a listing against it.</p>
+  <div class="tool-grid">
+    <form id="deal-form">
+      <div><label for="year">Model year</label>
+        <select id="year" name="year"><option>2020</option><option selected>2021</option><option>2022</option></select></div>
+      <fieldset><legend>Drivetrain</legend><div class="radios">
+        <label><input type="radio" name="xdrive" value="0">RWD</label>
+        <label><input type="radio" name="xdrive" value="1" checked>xDrive</label></div></fieldset>
+      <div><label for="miles">Mileage</label>
+        <input type="number" id="miles" name="miles" value="50000" min="0" step="any" inputmode="numeric" required></div>
+      <div><label for="options">Extra options or packages <span class="hint">0 to 20. Leave it at 5 if you're not sure.</span></label>
+        <input type="number" id="options" name="options" value="5" min="0" max="20" step="1" inputmode="numeric" required></div>
+      <div><label for="asking">Asking price <span class="hint">Optional. Add it to get a verdict.</span></label>
+        <input type="number" id="asking" name="asking" placeholder="39500" min="0" step="any" inputmode="numeric"></div>
+      <button class="btn btn-go" type="submit">Check this deal</button>
+    </form>
+    <div>
+      <div class="result" id="deal-result" aria-live="polite"><noscript><p>The calculator needs JavaScript turned on.</p></noscript></div>
+      <div class="tool-notes">
+        <p>The estimate comes from a regression on 213 active listings (Visor API). Its average error is about 6%, or $2,356.</p>
+        <p>It doesn't account for condition, accident history, service records or location. Use it to screen listings, not to make the decision.</p>
+        <p>Listing data last refreshed September 21, 2026.</p>
+      </div>
+    </div>
+  </div>
+</div></main>
 </body>
 </html>

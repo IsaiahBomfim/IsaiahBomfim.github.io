@@ -17,9 +17,31 @@
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
 
+  // Where in the scroll something plays: from share a to share b of the time its scene is
+  // held in place, or the given positions when it isn't in a pinned scene.
+  const during = (el, a, b, start, end) => {
+    const at = share => {
+      const scene = el.closest('.scene.is-pinned');
+      return scene && `top+=${(scene.offsetHeight - scene.firstElementChild.offsetHeight) * share} ${navHeight()}px`;
+    };
+    return { start: () => at(a) || start, end: () => at(b) || end };
+  };
+  const navHeight = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+
   /* Each component sets itself up and returns a function that undoes it. GSAP's own
      animations are undone by gsap.matchMedia. */
   const components = {
+    scene() {
+      // Like the cards, a scene is only held if all of it fits on screen.
+      const fit = () => all('[data-scene]').forEach(scene => {
+        scene.classList.remove('is-pinned');
+        scene.classList.toggle('is-pinned', scene.firstElementChild.offsetHeight <= innerHeight - navHeight());
+      });
+      fit();
+      ScrollTrigger.addEventListener('refreshInit', fit);
+      return () => { ScrollTrigger.removeEventListener('refreshInit', fit); all('[data-scene]').forEach(s => s.classList.remove('is-pinned')); };
+    },
+
     drift() {
       const undo = all('[data-drift]').map(wall => {
         const copies = all('.drift-col', wall).map(col => {
@@ -80,6 +102,16 @@
       return () => { ScrollTrigger.removeEventListener('refreshInit', fit); all('.stack-item').forEach(i => i.classList.remove('is-sticky')); };
     },
 
+    draw() {
+      all('[data-draw]').forEach(chart => {
+        gsap.timeline({ defaults: { ease: 'none' },
+          scrollTrigger: { trigger: chart.closest('[data-scene]') || chart, scrub: .4, invalidateOnRefresh: true,
+            ...during(chart, 0, .4, 'top 75%', 'top 25%') } })
+          .fromTo(chart.querySelectorAll('[data-draw-wipe]'), { clipPath: 'inset(-5% 100% -5% 0%)' }, { clipPath: 'inset(-5% -1% -5% 0%)', duration: 1 })
+          .fromTo(chart.querySelectorAll('[data-draw-note]'), { opacity: 0 }, { opacity: 1, duration: .2 });
+      });
+    },
+
     zoom() {
       const undo = all('[data-zoom]').map(frame => {
         const inner = frame.querySelector('.zoom-inner');
@@ -94,14 +126,22 @@
           for (let el = target; el && el !== inner; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
           return { x, y, w: target.offsetWidth, h: target.offsetHeight };
         };
-        const grow = () => Math.min(1.35, frame.clientWidth * .95 / (spot().w + 12));
-        gsap.timeline({ defaults: { ease: 'power1.inOut' },
-          // Inside a stack, follow the card: it stops moving once it sticks.
-          scrollTrigger: { trigger: frame.closest('.stack-item') || frame, start: 'top 50%', end: 'top 120px', scrub: .5, invalidateOnRefresh: true } })
+        const grow = () => Math.min(+frame.dataset.zoom || 1.35, frame.clientWidth * .95 / (spot().w + 12));
+        const story = gsap.timeline({ defaults: { ease: 'power1.inOut' },
+          // Inside a stack or scene, follow that: the frame itself stops moving once it sticks.
+          scrollTrigger: { trigger: frame.closest('.stack-item, [data-scene]') || frame, scrub: .5, invalidateOnRefresh: true,
+            ...during(frame, .45, 1, 'top 50%', 'top 120px') } })
           .fromTo(box, { x: 0, y: 0, width: () => inner.offsetWidth, height: () => inner.offsetHeight, opacity: 0 },
             { x: () => spot().x - 6, y: () => spot().y - 6, width: () => spot().w + 12, height: () => spot().h + 12, opacity: 1 }, 0)
           .fromTo(inner, { scale: 1 }, { scale: grow,
-            transformOrigin: () => `${spot().x + spot().w / 2}px ${spot().y + spot().h / 2}px` }, .25);
+            transformOrigin: () => {
+              // Bring the target to the middle, left to right, without showing past the edges.
+              const s = spot(), k = grow(), w = inner.offsetWidth;
+              const x = Math.min(w, Math.max(0, ((s.x + s.w / 2) * k - w / 2) / (k - 1 || 1)));
+              return `${x}px ${s.y + s.h / 2}px`;
+            } }, .25);
+        // In a scene there's room to hold on the detail, then pull back to the whole picture.
+        if (frame.closest('[data-scene]')) story.to(inner, { scale: 1 }, 1.35);
         return () => { box.remove(); frame.classList.remove('is-live'); };
       });
       return () => undo.forEach(f => f());
@@ -120,8 +160,7 @@
         if (!to || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         history.pushState(null, '', link.hash);
-        const nav = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-        lenis.scrollTo(to, { offset: -nav });
+        lenis.scrollTo(to, { offset: -navHeight() });
         to.setAttribute('tabindex', '-1');
         to.focus({ preventScroll: true });
       };
