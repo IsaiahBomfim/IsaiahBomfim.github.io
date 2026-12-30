@@ -48,4 +48,11 @@
 .sides h4{margin:0;padding-bottom:12px;border-bottom:2px solid var(--fg);font-size:1.375rem;line-height:1.2}
 .sides ul{list-style:none;margin:0;padding:0}
 .sides li{padding-block:16px;border-bottom:1px solid var(--rule)}
+.sides>.verdict-own{display:block;margin-top:clamp(40px,5vw,72px)}
+.verdict-own h4{border:0;padding:0;color:var(--soft)}
+.verdict-own p{max-width:62ch;margin-top:16px;font-size:clamp(1.0625rem,1.5vw,1.3rem);line-height:1.5;text-wrap:pretty}
+.verdict-own .lead{margin-top:8px;max-width:none;font-size:clamp(2.2rem,6vw,5.4rem);line-height:1;font-weight:780;letter-spacing:-.035em}
+.update{margin-top:clamp(40px,5vw,72px);padding:22px 26px;border:1px solid var(--soft);border-radius:18px;font-size:.9688rem}
+.update p{max-width:80ch}
+.update p+p{margin-top:8px;color:var(--soft)}
 @media (max-width:820px){.sides>div{grid-template-columns:minmax(0,1fr)}.swing{border-radius:18px;padding-inline:8px}.swing-head p{font-size:.9688rem;line-height:1.45}.chart-note{line-height:1.4}.paint-plot{height:210px}.mix{gap:14px}.mix i{height:20px}}
