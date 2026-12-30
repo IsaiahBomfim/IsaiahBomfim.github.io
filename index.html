@@ -20,12 +20,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..118,400..800&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/albums.css">
 <link rel="stylesheet" href="assets/css/brewed.css">
 <link rel="stylesheet" href="assets/css/m340i.css">
 <link rel="stylesheet" href="assets/css/nba.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+<script defer src="assets/js/albums-data.js"></script>
+<script defer src="assets/js/albums.js"></script>
 <script defer src="assets/js/motion.js"></script>
 <script defer src="assets/js/m340i.js"></script>
 <script defer src="assets/js/brain.js"></script>
@@ -95,6 +98,13 @@
       <h2>Hi, I'm Isaiah.</h2>
       <p>I'm a sophomore at Bentley University studying Data Analytics &amp; AI. Right now I'm working on Brewed, a personal assistant that keeps my recruiting season from falling apart. I like using data to answer questions I actually have, like whether a trade made sense or a used car is priced fairly, and then building something useful out of the answer.</p>
     </div>
+  </section>
+
+  <!-- Filled in by assets/js/albums.js from the list in assets/js/albums-data.js. -->
+  <section class="albums" id="albums" data-albums aria-labelledby="albums-title" hidden>
+    <div class="al-track"><div class="al-stage">
+      <div class="al-bar"><h2 id="albums-title">Albums on repeat</h2><a href="#projects">Skip to projects</a></div>
+    </div></div>
   </section>
 
   <div id="projects">
