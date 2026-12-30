@@ -1,0 +1,45 @@
+/* Reusable scroll-story components, shared by every page (the /brewed page can use them too).
+   Each one is a complete static layout first. motion.js adds .motion to <html> only when
+   GSAP has loaded and the visitor hasn't asked for reduced motion.
+
+   Component          Markup
+   Drifting columns   [data-drift] > .drift-col[data-speed] > .drift-track > .drift-set > img
+   Sliding title      [data-slide] > .slide-line
+   Section tint       [data-tint="#hex"] on a section
+   Stacked cards      [data-stack] > .stack-item > .stack-card
+   Highlight zoom     [data-zoom] > .zoom-inner containing one [data-zoom-target]            */
+
+/* ---- drifting columns ---- */
+.drift{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-inline:14px}
+.drift-col:nth-child(even){margin-top:-150px}
+.drift-col:nth-child(3){margin-top:-70px}
+.drift-set img{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:10px;filter:grayscale(1)}
+.motion .drift-track{animation:drift var(--drift-time,70s) linear infinite;will-change:transform}
+.motion .drift-col:nth-child(even) .drift-track{animation-direction:reverse}
+.motion .drift.is-paused .drift-track,.motion .drift.is-offscreen .drift-track{animation-play-state:paused}
+@keyframes drift{to{transform:translateY(-50%)}}
+@media (max-width:900px){.drift{grid-template-columns:repeat(4,minmax(0,1fr))}.drift-col:nth-child(n+5){display:none}}
+@media (max-width:600px){.drift{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-inline:10px}.drift-col:nth-child(n+4){display:none}.drift-set img{margin-bottom:10px}}
+
+/* ---- sliding title ---- */
+.slide{overflow:clip;margin:0}
+.slide-line{display:block;padding-inline:var(--gutter)}
+/* With motion, the title holds mid-screen while it slides past, so every word gets read. */
+.motion .slide{height:190vh}
+.motion .slide-line{position:sticky;top:calc(50vh - .4em);width:max-content;white-space:nowrap;will-change:transform}
+
+/* ---- section tint ---- */
+.motion body{transition:background-color .7s ease}
+.motion [data-tint]{background-color:transparent}
+
+/* ---- stacked cards ---- */
+.stack{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.motion .stack-item.is-sticky{position:sticky;top:calc(76px + var(--i,0)*10px)}
+.motion .stack-card{transform-origin:50% 0}
+
+/* ---- highlight zoom ---- */
+.zoom{overflow:hidden}
+.zoom-inner{position:relative}
+[data-zoom-target]{outline:3px solid var(--zoom,#d9532c);outline-offset:3px;border-radius:8px}
+.motion .zoom.is-live [data-zoom-target]{outline-color:transparent}
+.zoom-box{position:absolute;left:0;top:0;border:3px solid var(--zoom,#d9532c);border-radius:10px;pointer-events:none}
