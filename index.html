@@ -27,6 +27,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
 <script defer src="assets/js/motion.js"></script>
 <script defer src="assets/js/m340i.js"></script>
+<script defer src="assets/js/brain.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -141,9 +142,20 @@
         </article></li>
       </ol>
 
-      <figure class="shot"><img src="assets/img/placeholder-brewed-brain-wide.svg" alt="Placeholder for a screenshot of the Brewed Brain graph" width="1600" height="800" loading="lazy">
-        <figcaption>Placeholder. The Brain graph maps every contact, company and application.</figcaption></figure>
+    </div>
 
+    <!-- The network is drawn by assets/js/brain.js. -->
+    <div class="scene brain" data-scene><div class="scene-stage"><div class="wrap">
+      <div class="brain-copy">
+        <h3>Everyone you know, in one picture</h3>
+        <p>The Brain maps your people and where they work. Every new contact adds a dot, and its color shows how warm you are.</p>
+        <ul class="warmths"><li class="hot">Hot</li><li class="warm">Warm</li><li class="cooling">Cooling</li><li class="cold">Cold</li><li class="frozen">Frozen</li></ul>
+        <button class="btn" type="button" data-brain-pause hidden>Pause motion</button>
+      </div>
+      <div class="graph" role="img" aria-label="A network of dots joined by lines: made-up people and the companies they work at."></div>
+    </div></div></div>
+
+    <div class="wrap">
       <div class="demo">
         <h3>Look around with made-up data</h3>
         <div><a class="btn" href="https://getbrewed.streamlit.app/?demo=1" target="_blank" rel="noopener" aria-describedby="demo-note">Try the demo</a>
