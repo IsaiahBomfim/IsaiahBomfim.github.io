@@ -43,6 +43,8 @@ a{color:inherit;text-underline-offset:.2em}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,20,19,.97) 0%,rgba(13,20,19,.86) 34%,rgba(13,20,19,.35) 66%,rgba(13,20,19,.05) 100%)}
 .hero-copy{width:100%;padding:38vh var(--gutter) clamp(28px,5vw,64px)}
 .hero h1{font-size:clamp(3.4rem,12.4vw,12rem);line-height:.86;font-weight:800;font-stretch:112%;letter-spacing:-.035em;margin-left:-.04em}
+/* two lines until the name fits on one, so it doesn't jump when the font loads */
+@media (max-width:1639px){.hero h1 span{display:block}}
 .hero-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:clamp(20px,3vw,40px)}
 .hero-row p{max-width:33ch;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.38}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
