@@ -1,0 +1,71 @@
+/* Hand-drawn stick figures. Every one uses the same .fig line, so they look like one set.
+   What's drawn by default is the finished still: that's what shows without JavaScript or with
+   reduced motion. character.js adds .is-live, which puts the figure at rest and lets it move.
+   A limb is two nested groups: the outer turns at the shoulder, the inner at the elbow. */
+.fig{display:block;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.fig .skin{fill:#fbf8f1}
+.fig .dot{fill:var(--ink);stroke:none}
+.fig .thin{stroke-width:3.5}
+
+/* ---- the character ----
+   Drawn as a puppet: every [data-j] group is a joint, moved by character.js. The angles here are the
+   still pose, mid-wave, that shows without JavaScript or with reduced motion. */
+.me .phones{stroke:#d9532c}.me .cup{fill:#d9532c}
+.me [data-j=shut],.me [data-j=oh]{opacity:0}
+.me [data-j=thighL]{transform:rotate(11.3deg)}.me [data-j=shinL]{transform:rotate(-6.7deg)}.me [data-j=footL]{transform:rotate(-4.7deg)}
+.me [data-j=thighR]{transform:rotate(-11.3deg)}.me [data-j=shinR]{transform:rotate(6.7deg)}.me [data-j=footR]{transform:rotate(4.7deg)}
+.me [data-j=armL]{transform:rotate(52deg)}.me [data-j=foreL]{transform:rotate(-106deg)}
+.me [data-j=armR]{transform:rotate(-120deg)}.me [data-j=foreR]{transform:rotate(-14deg)}
+.me.has-mug [data-j=armR]{transform:rotate(-81.2deg)}.me.has-mug [data-j=foreR]{transform:rotate(-61.8deg)}.me.has-mug [data-j=handR]{transform:rotate(151.0deg)}
+.me .mug{fill:#ebd188}.me .mug .thin{fill:none}
+.me.drives [data-j=armR]{transform:rotate(-97.6deg)}.me.drives [data-j=foreR]{transform:rotate(-39.0deg)}.me.drives [data-j=handR]{transform:rotate(136.6deg)}
+.me.drives :is([data-j=thighL],[data-j=thighR]){transform:rotate(-82deg)}.me.drives :is([data-j=shinL],[data-j=shinR]){transform:rotate(45deg)}
+.me.ref [data-j=armR]{transform:rotate(-19deg)}.me.ref [data-j=foreR]{transform:rotate(10deg)}
+.ref .stripes{stroke-width:7;stroke-linecap:butt}
+.ref .whistle{fill:#f0b429;stroke-width:3}
+.ref .tweet{stroke:#d9532c;opacity:0}
+.me.walks [data-j=thighR]{transform:rotate(-32.9deg)}.me.walks [data-j=shinR]{transform:rotate(20.9deg)}.me.walks [data-j=footR]{transform:rotate(12.0deg)}.me.walks [data-j=thighL]{transform:rotate(-2.2deg)}.me.walks [data-j=shinL]{transform:rotate(54.3deg)}.me.walks [data-j=footL]{transform:rotate(-12.1deg)}.me.walks [data-j=root]{transform:translateY(7px)}
+.me.walks [data-j=armL]{transform:rotate(124deg)}.me.walks [data-j=foreL]{transform:rotate(22deg)}.me.walks [data-j=armR]{transform:rotate(-22deg)}.me.walks [data-j=foreR]{transform:rotate(-26deg)}
+.me.walks [data-j=_face]{transform:translateX(-8px);transition:transform .25s ease-out}
+.me .steam{opacity:.55}
+.me [data-j=_look]{transition:transform .12s ease-out}
+.me .blink{transform-origin:0 -32px}
+.me .notes{opacity:0;transition:opacity .3s}
+.me .notes>g{transform:translate(var(--x),var(--y))}
+
+/* ---- the intro scene ---- */
+.hi{display:flex;align-items:flex-end;gap:clamp(12px,1.8vw,28px)}
+.hi-fig{position:relative;flex:none;width:clamp(92px,10.5vw,168px);aspect-ratio:140/256;-webkit-tap-highlight-color:transparent}
+.hi-fig .fig{width:100%;height:100%}
+.hi-fig button{position:absolute;left:0;width:100%;margin:0;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}
+.hi-fig .tune{top:0;height:37%}.hi-fig .hello{top:37%;height:63%}
+/* sits in the empty space above him, so it never covers the text */
+.now-playing{position:absolute;left:0;bottom:calc(100% + 26px);width:max-content;max-width:min(300px,80vw);padding:8px 14px 9px;border-radius:12px;background:var(--ink);color:#f3f6f5;
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.now-playing.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.intro .now-playing :is(small,b,span){display:block;font-size:.9375rem;line-height:1.3;letter-spacing:0;font-weight:500}
+.intro .now-playing small{font-size:.8125rem;color:#ffb59c}.intro .now-playing b{font-size:1.0625rem;font-weight:700}
+@media (max-width:820px){.hi{flex-direction:column;align-items:flex-start}.hi-fig{width:96px}.now-playing{bottom:calc(100% + 12px)}}
+
+/* ---- the last scene, under Contact: into the sunset ---- */
+.stroll{position:relative;overflow:hidden;--h:clamp(230px,24vw,330px);height:var(--h);color:var(--ink);background:linear-gradient(#cfe3e6,#f7ddb6 84%,var(--ink) 84% calc(84% + 5px),#d9b98a calc(84% + 5px))}
+.sun{position:absolute;right:7%;bottom:16%;width:clamp(150px,19vw,270px);aspect-ratio:2/1;border:5px solid var(--ink);border-bottom:0;border-radius:999px 999px 0 0;background:#f2a65a}
+.him{position:absolute;left:max(7%,calc(100% - 2.4*var(--h)));bottom:15.3%;height:73%;aspect-ratio:140/256}
+.him .fig{width:100%;height:100%}
+.stroll .btn{position:absolute;left:var(--gutter);bottom:calc(16% + 22px);border-color:var(--ink);background:#f3f6f5;color:var(--ink)}
+.stroll .btn:hover{background:var(--ink);color:#f3f6f5}
+.stroll .btn[hidden]{display:none}
+.stroll .btn[aria-disabled]{opacity:.45;cursor:default}
+@media (max-width:820px){.stroll .btn{bottom:auto;top:22px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .me.is-live .blink{animation:me-blink 5.3s infinite}
+  .me.is-live .steam{animation:me-steam 2.2s ease-in-out infinite}
+  .has-notes .notes{opacity:1}
+  .has-notes .notes>g{animation:me-note 2.4s var(--d,0s) linear infinite}
+  .me.is-away *{animation-play-state:paused!important}
+}
+@media (prefers-reduced-motion:reduce){.now-playing{transition:none;transform:none}}
+@keyframes me-blink{0%,58%,61%,64%,94%,97.5%,100%{transform:none}59.5%,62.5%,95.7%{transform:scaleY(.08)}}
+@keyframes me-steam{0%,100%{opacity:.2;transform:translateY(2px)}50%{opacity:.7;transform:translateY(-3px)}}
+@keyframes me-note{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(-8deg)}20%{opacity:1}50%{transform:translate(calc(var(--x) + 5px),calc(var(--y) - 18px)) rotate(8deg)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 38px)) rotate(-6deg)}}

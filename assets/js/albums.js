@@ -68,6 +68,23 @@
   const rowBadge = badgeLink('https://music.apple.com/us/', 'Listen on Apple Music');
   row.append(rowCovers, rowBadge);
   stage.append(row);
+
+  // The top 10: every album in the file, best first. Text only, so it's quick to read.
+  const scores = [...new Set((window.ALBUMS).map(a => a.rating || 0))].sort((a, b) => b - a);
+  const rank = el('div', 'al-rank'), list = el('dl');
+  scores.forEach(score => {
+    const line = el('div'), dt = el('dt', '', score ? `${score}` : '');
+    dt.append(el('span', '', score ? '/10' : 'Not rated yet'));
+    line.append(dt);
+    window.ALBUMS.filter(a => (a.rating || 0) === score).forEach(a => {
+      const dd = el('dd');
+      dd.append(el('b', '', a.title), el('span', '', a.artist));
+      line.append(dd);
+    });
+    list.append(line);
+  });
+  rank.append(el('h3', '', `My top ${window.ALBUMS.length}`), list);
+  section.append(rank);
   section.hidden = false;
 
   // Fetch the covers shortly before they're needed, and not at all if nobody scrolls this far.

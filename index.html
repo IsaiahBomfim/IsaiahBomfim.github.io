@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="assets/css/m340i.css">
 <link rel="stylesheet" href="assets/css/nba.css">
 <link rel="stylesheet" href="assets/css/about.css">
+<link rel="stylesheet" href="assets/css/figures.css">
+<link rel="stylesheet" href="assets/css/trade.css">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
@@ -34,6 +36,12 @@
 <script defer src="assets/js/m340i.js"></script>
 <script defer src="assets/js/brain.js"></script>
 <script defer src="assets/js/contact.js"></script>
+<script defer src="assets/js/character.js"></script>
+<script defer src="assets/js/intro.js"></script>
+<script defer src="assets/js/brewed-scene.js"></script>
+<script defer src="assets/js/car-scene.js"></script>
+<script defer src="assets/js/walk-scene.js"></script>
+<script defer src="assets/js/figures.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +74,39 @@
 
   <section class="intro" id="intro" data-tint="#efe2cd">
     <div class="wrap">
-      <h2>Hi, I'm Isaiah.</h2>
+      <div class="hi">
+        <div class="hi-fig">
+          <svg class="fig me" viewBox="-58 18 140 256" role="img" aria-label="A stick figure wearing orange headphones, waving hello.">
+            <g data-j="root">
+              <g transform="translate(0 184)"><g data-j="thighL"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="shinL"><path d="M0 0c2 15-1 29 0 44"/><g transform="translate(0 44)"><g data-j="footL"><g><path d="M0 0c-4 1-8 0-12 1"/></g></g></g></g></g></g>
+                <g data-j="thighR"><path d="M0 0c2 13-1 31 0 44"/><g transform="translate(0 44)"><g data-j="shinR"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="footR"><g data-j="_tap"><path d="M0 0c4 0 8-1 12 0"/></g></g></g></g></g></g></g>
+              <g transform="translate(0 184)"><g data-j="torso"><g transform="translate(0 -184)">
+                <path d="M-1 97c2 14-1 30 1 44-1 15 1 29 0 43"/>
+                <g transform="translate(0 116)"><g data-j="armL"><path d="M0 0c-2 13-3 26 0 40"/><g transform="translate(0 40)"><g data-j="foreL"><path d="M0 0c2 10 1 22 0 33"/><g transform="translate(0 34)"><g data-j="handL"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M4 1l5-2"/></g></g></g></g></g></g>
+                <g transform="translate(0 98)"><g data-j="head"><g data-j="_nod">
+                  <path class="skin" d="M-2-59c17-1 29 11 29 28 0 18-12 30-29 30-16 0-28-12-28-29 0-16 11-28 28-29z"/>
+                  <g data-j="open"><g data-j="_look"><g class="blink"><circle class="dot" cx="-10" cy="-32" r="3.4"/><circle class="dot" cx="9" cy="-33" r="3.4"/></g></g></g>
+                  <path class="thin" data-j="shut" d="M-15-33c2 4 7 4 9 0M5-34c2 4 7 4 9 0"/>
+                  <path class="thin" data-j="smile" d="M-10-20c5 7 14 7 20-1"/>
+                  <ellipse class="thin" data-j="oh" cx="0" cy="-17" rx="4" ry="5"/>
+                  <path class="thin skin" d="M27-41c8-3 10 12 1 14"/>
+                  <g class="phones"><path d="M-32-35c-1-22 13-35 31-35 18-1 31 13 30 34"/>
+                    <path class="cup" d="M-32-40c-8-1-11 5-10 12 0 8 4 13 11 11z"/>
+                    <g transform="translate(-1 -33)"><g data-j="cupR"><path class="cup" d="M30-8c8-1 11 5 11 12-1 8-5 13-11 11z"/></g></g></g>
+                </g></g></g>
+                <g transform="translate(0 116)"><g data-j="armR"><path d="M0 0c2 13 3 27 0 40"/><g transform="translate(0 40)"><g data-j="foreR"><path d="M0 0c-2 11-1 22 0 33"/><g transform="translate(0 34)"><g data-j="handR"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M-4 1l-5-2"/></g></g></g></g></g></g>
+              </g></g></g>
+            </g>
+            <g class="notes" aria-hidden="true"><g style="--x:50px;--y:52px"><path class="thin" d="M4 0v-16l9 3"/><circle class="dot" cx="0" cy="0" r="4.2"/></g>
+              <g style="--x:-52px;--y:44px;--d:-.8s"><path class="thin" d="M4 0v-15M16-3v-15M4-15l12-3"/><circle class="dot" cx="0" cy="0" r="4"/><circle class="dot" cx="12" cy="-3" r="4"/></g>
+              <g style="--x:62px;--y:78px;--d:-1.6s"><path class="thin" d="M4 0v-16l9 3"/><circle class="dot" cx="0" cy="0" r="4.2"/></g></g>
+          </svg>
+          <button class="hello" type="button" aria-label="Wave back" hidden></button>
+          <button class="tune" type="button" aria-label="Play a song: he dances and shows an album" hidden></button>
+          <p class="now-playing" role="status"><small>Now playing</small><b></b><span></span></p>
+        </div>
+        <h2>Hi, I'm Isaiah.</h2>
+      </div>
       <p>I'm a sophomore at Bentley University studying Data Analytics &amp; AI. Right now I'm working on Brewed, a personal assistant that keeps my recruiting season from falling apart. I like using data to answer questions I actually have, like whether a trade made sense or a used car is priced fairly, and then building something useful out of the answer.</p>
     </div>
   </section>
@@ -78,6 +118,40 @@
       <div class="chapter-lede">
         <p class="big">I kept losing track of who I owed a reply and which coffee chats were going cold. So I built an assistant that reads my recruiting inbox every morning and tells me what needs me.</p>
         <p class="side">About 30 people have tried it so far. Everything pictured below uses made-up people, companies and scores.</p>
+      </div>
+
+      <!-- Scene: brewed-scene.js. The rows match the counts in the phone alert below. -->
+      <div class="inbox">
+        <div class="inbox-me"><svg class="fig me has-mug" viewBox="-58 18 140 256" role="img" aria-label="The stick figure in headphones, raising a mug of coffee.">
+          <g data-j="root">
+            <g transform="translate(0 184)"><g data-j="thighL"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="shinL"><path d="M0 0c2 15-1 29 0 44"/><g transform="translate(0 44)"><g data-j="footL"><g><path d="M0 0c-4 1-8 0-12 1"/></g></g></g></g></g></g>
+              <g data-j="thighR"><path d="M0 0c2 13-1 31 0 44"/><g transform="translate(0 44)"><g data-j="shinR"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="footR"><g data-j="_tap"><path d="M0 0c4 0 8-1 12 0"/></g></g></g></g></g></g></g>
+            <g transform="translate(0 184)"><g data-j="torso"><g transform="translate(0 -184)">
+              <path d="M-1 97c2 14-1 30 1 44-1 15 1 29 0 43"/>
+              <g transform="translate(0 116)"><g data-j="armL"><path d="M0 0c-2 13-3 26 0 40"/><g transform="translate(0 40)"><g data-j="foreL"><path d="M0 0c2 10 1 22 0 33"/><g transform="translate(0 34)"><g data-j="handL"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M4 1l5-2"/></g></g></g></g></g></g>
+              <g transform="translate(0 98)"><g data-j="head"><g data-j="_nod">
+                <path class="skin" d="M-2-59c17-1 29 11 29 28 0 18-12 30-29 30-16 0-28-12-28-29 0-16 11-28 28-29z"/>
+                <g data-j="open"><g data-j="_look"><g class="blink"><circle class="dot" cx="-10" cy="-32" r="3.4"/><circle class="dot" cx="9" cy="-33" r="3.4"/></g></g></g>
+                <path class="thin" data-j="shut" d="M-15-33c2 4 7 4 9 0M5-34c2 4 7 4 9 0"/>
+                <path class="thin" data-j="smile" d="M-10-20c5 7 14 7 20-1"/>
+                <ellipse class="thin" data-j="oh" cx="0" cy="-17" rx="4" ry="5"/>
+                <path class="thin skin" d="M27-41c8-3 10 12 1 14"/>
+                <g class="phones"><path d="M-32-35c-1-22 13-35 31-35 18-1 31 13 30 34"/>
+                  <path class="cup" d="M-32-40c-8-1-11 5-10 12 0 8 4 13 11 11z"/>
+                  <g transform="translate(-1 -33)"><g data-j="cupR"><path class="cup" d="M30-8c8-1 11 5 11 12-1 8-5 13-11 11z"/></g></g></g>
+              </g></g></g>
+              <g transform="translate(0 116)"><g data-j="armR"><path d="M0 0c2 13 3 27 0 40"/><g transform="translate(0 40)"><g data-j="foreR"><path d="M0 0c-2 11-1 22 0 33"/><g transform="translate(0 34)"><g data-j="handR"><g class="mug"><path d="M-27-13c7 1 14 1 21 0l-1 17c0 5-3 7-7 7h-6c-4 0-6-3-6-7z"/><path class="thin" d="M-6-8c9-2 10 12-1 11"/><g class="steam"><path class="thin" d="M-20-20c-4-5 4-8 0-13"/><path class="thin" d="M-12-20c-4-5 4-8 0-13"/></g></g><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M-4 1l-5-2"/></g></g></g></g></g></g>
+            </g></g></g>
+          </g>
+          </svg>
+          <button type="button" aria-label="He takes another sip" hidden></button></div>
+        <ol aria-label="A made-up morning list: two replies due, one event, two people to reconnect with">
+          <li><svg class="env" viewBox="0 0 44 32" aria-hidden="true"><path d="M3 4c13-1 26-1 38 0 1 8 1 16 0 24-13 1-26 1-38 0-1-8-1-16 0-24z"/><path d="M4 5c6 5 11 10 18 13 7-3 12-8 18-13"/></svg><div class="slip"><b>Harborline Capital</b><span>Reply: pick a time</span><em>due today</em></div></li>
+          <li><svg class="env" viewBox="0 0 44 32" aria-hidden="true"><path d="M3 4c13-1 26-1 38 0 1 8 1 16 0 24-13 1-26 1-38 0-1-8-1-16 0-24z"/><path d="M4 5c6 5 11 10 18 13 7-3 12-8 18-13"/></svg><div class="slip"><b>Owen Castellan</b><span>Reply: send a link</span><em>due tomorrow</em></div></li>
+          <li><svg class="env" viewBox="0 0 44 32" aria-hidden="true"><path d="M3 4c13-1 26-1 38 0 1 8 1 16 0 24-13 1-26 1-38 0-1-8-1-16 0-24z"/><path d="M4 5c6 5 11 10 18 13 7-3 12-8 18-13"/></svg><div class="slip"><b>Maya Okafor</b><span>Coffee chat</span><em>3pm</em></div></li>
+          <li><svg class="env" viewBox="0 0 44 32" aria-hidden="true"><path d="M3 4c13-1 26-1 38 0 1 8 1 16 0 24-13 1-26 1-38 0-1-8-1-16 0-24z"/><path d="M4 5c6 5 11 10 18 13 7-3 12-8 18-13"/></svg><div class="slip"><b>Priya Raman</b><span>Reconnect</span><em>cooling</em></div></li>
+          <li><svg class="env" viewBox="0 0 44 32" aria-hidden="true"><path d="M3 4c13-1 26-1 38 0 1 8 1 16 0 24-13 1-26 1-38 0-1-8-1-16 0-24z"/><path d="M4 5c6 5 11 10 18 13 7-3 12-8 18-13"/></svg><div class="slip"><b>Theo Lindqvist</b><span>Reconnect</span><em>cold</em></div></li>
+        </ol>
       </div>
 
       <ol class="stack" data-stack>
@@ -151,6 +225,49 @@
       </div>
     </div>
 
+    <!-- Scene: car-scene.js. The tag shows the same example as the verdict further down. -->
+    <div class="wrap"><div class="road">
+      <div class="scenery" aria-hidden="true"><i class="dashes"></i>
+        <svg class="fig bush" style="--at:-35%" viewBox="0 0 120 60"><path d="M4 58c-6-20 12-32 26-24 4-24 38-28 46-6 20-8 38 8 38 30"/></svg>
+        <svg class="fig bush" style="--at:-120%" viewBox="0 0 120 60"><path d="M4 58c-4-14 10-26 24-20 8-18 34-16 42 2 18-6 40 4 44 18"/></svg>
+        <svg class="fig bush" style="--at:-215%" viewBox="0 0 120 60"><path d="M4 58c-6-20 12-32 26-24 4-24 38-28 46-6 20-8 38 8 38 30"/></svg></div>
+      <div class="tag-place"><div class="tag"><small>2021, 50,000 miles</small><b>$39,500</b><span class="stamp">Good deal<small>6.5% under</small></span></div></div>
+      <div class="car"><svg class="fig me drives" viewBox="-190 18 420 256" role="img" aria-label="The stick figure in headphones, sitting in a small blue car next to a price tag, giving a thumbs up.">
+          <g class="tilt"><g class="bob">
+          <path class="seat" d="M-30 160c-2-18-6-34-4-46 2-9 14-9 17 0 4 14 6 30 8 46z"/>
+          <g data-j="root">
+            <g transform="translate(0 184)"><g data-j="thighL"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="shinL"><path d="M0 0c2 15-1 29 0 44"/><g transform="translate(0 44)"><g data-j="footL"><g><path d="M0 0c-4 1-8 0-12 1"/></g></g></g></g></g></g>
+              <g data-j="thighR"><path d="M0 0c2 13-1 31 0 44"/><g transform="translate(0 44)"><g data-j="shinR"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="footR"><g data-j="_tap"><path d="M0 0c4 0 8-1 12 0"/></g></g></g></g></g></g></g>
+            <g transform="translate(0 184)"><g data-j="torso"><g transform="translate(0 -184)">
+              <path d="M-1 97c2 14-1 30 1 44-1 15 1 29 0 43"/>
+              <g transform="translate(0 116)"><g data-j="armL"><path d="M0 0c-2 13-3 26 0 40"/><g transform="translate(0 40)"><g data-j="foreL"><path d="M0 0c2 10 1 22 0 33"/><g transform="translate(0 34)"><g data-j="handL"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M4 1l5-2"/></g></g></g></g></g></g>
+              <g transform="translate(0 98)"><g data-j="head"><g data-j="_nod">
+                <path class="skin" d="M-2-59c17-1 29 11 29 28 0 18-12 30-29 30-16 0-28-12-28-29 0-16 11-28 28-29z"/>
+                <g data-j="open"><g data-j="_look"><g class="blink"><circle class="dot" cx="-10" cy="-32" r="3.4"/><circle class="dot" cx="9" cy="-33" r="3.4"/></g></g></g>
+                <path class="thin" data-j="shut" d="M-15-33c2 4 7 4 9 0M5-34c2 4 7 4 9 0"/>
+                <path class="thin" data-j="smile" d="M-10-20c5 7 14 7 20-1"/>
+                <ellipse class="thin" data-j="oh" cx="0" cy="-17" rx="4" ry="5"/>
+                <path class="thin skin" d="M27-41c8-3 10 12 1 14"/>
+                <g class="phones"><path d="M-32-35c-1-22 13-35 31-35 18-1 31 13 30 34"/>
+                  <path class="cup" d="M-32-40c-8-1-11 5-10 12 0 8 4 13 11 11z"/>
+                  <g transform="translate(-1 -33)"><g data-j="cupR"><path class="cup" d="M30-8c8-1 11 5 11 12-1 8-5 13-11 11z"/></g></g></g>
+              </g></g></g>
+              <g transform="translate(0 116)"><g data-j="armR"><path d="M0 0c2 13 3 27 0 40"/><g transform="translate(0 40)"><g data-j="foreR"><path d="M0 0c-2 11-1 22 0 33"/><g transform="translate(0 34)"><g data-j="handR"><path data-j="thumb" d="M-2-1c-1-6 0-11 0-17"/><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M-4 1l-5-2"/></g></g></g></g></g></g>
+            </g></g></g>
+          </g>
+          <path class="glass" d="M112 160C104 143 95 128 84 112"/>
+          <path d="M66 160L52 137"/><path class="thin" d="M44 146C46 138 52 131 60 129"/>
+          <path class="body" d="M-168 230C-176 212-174 182-162 166-142 153-92 152-62 154L92 157C134 159 172 165 198 180 212 190 214 214 209 231 150 237-100 238-168 230z"/>
+          <path class="thin" d="M-52 156c-3 24-2 48 2 70 38 3 78 2 118 1 6-22 8-46 5-69M44 176c7-1 13-1 20 0M112 170c24 2 46 5 66 11"/>
+          <path class="lamp thin" d="M192 184c9 2 14 9 14 17-8 0-15-6-14-17z"/><path class="tail thin" d="M-166 178c6-1 10 0 13 2l-2 13c-5 1-9 1-14 0z"/>
+          </g></g>
+          <g transform="translate(-106 239)"><g class="wheel"><path class="tire" d="M-1-31c18-1 32 13 32 31S18 32 0 31-32 17-31-1-17-30-1-31z"/><path class="skin thin" d="M0-16c10 0 17 7 16 16S9 17 0 16-17 9-16 0-9-16 0-16z"/><path class="thin" d="M0-15V15M-13-7L13 8M-13 8L13-7"/></g></g><g transform="translate(140 239)"><g class="wheel"><path class="tire" d="M-1-31c18-1 32 13 32 31S18 32 0 31-32 17-31-1-17-30-1-31z"/><path class="skin thin" d="M0-16c10 0 17 7 16 16S9 17 0 16-17 9-16 0-9-16 0-16z"/><path class="thin" d="M0-15V15M-13-7L13 8M-13 8L13-7"/></g></g>
+          </svg>
+        <svg class="fig rush" viewBox="0 0 90 90" aria-hidden="true"><path d="M20 12h66M4 44h78M30 76h56"/></svg>
+        <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+        <button type="button" aria-label="He gives another thumbs up" hidden></button></div>
+    </div></div>
+
     <div class="scene" data-scene><div class="scene-stage"><div class="wrap">
       <div class="price-head">
         <h3>Every 10,000 miles takes about 5% off the price</h3>
@@ -212,8 +329,70 @@
     <div class="wrap">
       <div class="chapter-lede">
         <p class="big">In July 2026, Boston traded Jaylen Brown to Philadelphia for Paul George and four draft picks. I wanted to know whether it made sense, using real stats instead of takes.</p>
-        <p class="side">I pulled four seasons of NBA data, from 2022-23 to 2025-26. Everything here is from before the trade.</p>
+        <p class="side">I pulled four seasons of NBA data, from 2022-23 to 2025-26. All the stats here are from before the trade.</p>
       </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="trade">
+        <figcaption class="foot"><span>Illustration</span>
+          <button class="btn btn-line" type="button" hidden>Replay<span class="sr"> the trade animation</span></button></figcaption>
+
+        <svg class="fig me ref" viewBox="-58 18 140 256" role="img" aria-label="The stick figure in headphones as a referee, in a striped shirt with a whistle.">
+          <clipPath id="ref-shirt"><path d="M80 110c1 12-4 18-7 25 2 17 2 33 1 50 16 2 32 2 48 0-1-17 0-33 1-50-3-7-8-13-7-25l-9-1c-3 11-15 11-18 0z"/></clipPath>
+          <g data-j="root">
+            <g transform="translate(0 184)"><g data-j="thighL"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="shinL"><path d="M0 0c2 15-1 29 0 44"/><g transform="translate(0 44)"><g data-j="footL"><g><path d="M0 0c-4 1-8 0-12 1"/></g></g></g></g></g></g>
+              <g data-j="thighR"><path d="M0 0c2 13-1 31 0 44"/><g transform="translate(0 44)"><g data-j="shinR"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="footR"><g data-j="_tap"><path d="M0 0c4 0 8-1 12 0"/></g></g></g></g></g></g></g>
+            <g transform="translate(0 184)"><g data-j="torso"><g transform="translate(0 -184)">
+              <path d="M0 96v18"/><g transform="translate(-98 0)"><path class="skin" stroke="none" d="M80 110c1 12-4 18-7 25 2 17 2 33 1 50 16 2 32 2 48 0-1-17 0-33 1-50-3-7-8-13-7-25l-9-1c-3 11-15 11-18 0z"/><path class="stripes" clip-path="url(#ref-shirt)" d="M84 100V190M98 100V190M112 100V190"/><path d="M80 110c1 12-4 18-7 25 2 17 2 33 1 50 16 2 32 2 48 0-1-17 0-33 1-50-3-7-8-13-7-25l-9-1c-3 11-15 11-18 0z"/></g>
+              <g transform="translate(-19 118)"><g data-j="armL"><path d="M0 0c-2 13-3 26 0 40"/><g transform="translate(0 40)"><g data-j="foreL"><path d="M0 0c2 10 1 22 0 33"/><g transform="translate(0 34)"><g data-j="handL"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M4 1l5-2"/></g></g></g></g></g></g>
+              <g transform="translate(0 98)"><g data-j="head"><g data-j="_nod">
+                <path class="skin" d="M-2-59c17-1 29 11 29 28 0 18-12 30-29 30-16 0-28-12-28-29 0-16 11-28 28-29z"/>
+                <g data-j="open"><g data-j="_look"><g class="blink"><circle class="dot" cx="-10" cy="-32" r="3.4"/><circle class="dot" cx="9" cy="-33" r="3.4"/></g></g></g>
+                <path class="thin" data-j="shut" d="M-15-33c2 4 7 4 9 0M5-34c2 4 7 4 9 0"/>
+                <path class="thin" data-j="smile" d="M-10-20c5 7 14 7 20-1"/>
+                <ellipse class="thin" data-j="oh" cx="0" cy="-17" rx="4" ry="5"/>
+                <path class="thin skin" d="M27-41c8-3 10 12 1 14"/>
+                <g class="phones"><path d="M-32-35c-1-22 13-35 31-35 18-1 31 13 30 34"/>
+                  <path class="cup" d="M-32-40c-8-1-11 5-10 12 0 8 4 13 11 11z"/>
+                  <g transform="translate(-1 -33)"><g data-j="cupR"><path class="cup" d="M30-8c8-1 11 5 11 12-1 8-5 13-11 11z"/></g></g></g>
+              </g></g></g>
+              <g transform="translate(19 118)"><g data-j="armR"><path d="M0 0c2 13 3 27 0 40"/><g transform="translate(0 40)"><g data-j="foreR"><path d="M0 0c-2 11-1 22 0 33"/><g transform="translate(0 34)"><g data-j="handR"><path class="whistle" d="M-28-5h15a8 8 0 1 1-7 9h-8z"/><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M-4 1l-5-2"/></g></g></g></g></g></g>
+            </g></g></g>
+          </g>
+          <path class="tweet thin" d="M-34 90l-13 5M-30 100l-10 10M-38 80l-15-1"/>
+        </svg>
+
+        <p class="side b">Boston</p>
+        <div class="tc george"><div class="lift"><div class="flip">
+          <div class="front">
+            <div class="window"><svg class="bust" viewBox="0 45 400 380" role="img" aria-label="Illustration of Paul George: short curly hair, a trimmed beard and a relaxed smile, in a plain green Boston jersey"><path d="M160 252C161 276 156 290 132 300 98 312 62 318 46 346 34 368 30 402 28 470H372C370 402 366 368 354 346 338 318 302 312 268 300 244 290 239 276 240 252Z" fill="#a06a47" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="george-body"><path d="M160 252C161 276 156 290 132 300 98 312 62 318 46 346 34 368 30 402 28 470H372C370 402 366 368 354 346 338 318 302 312 268 300 244 290 239 276 240 252Z"/></clipPath><g clip-path="url(#george-body)"><path d="M150 262C170 300 232 300 250 262L262 330 140 330Z" fill="#835236"/><path d="M28 446C34 380 40 350 62 334 58 370 60 410 58 446Z" fill="#b98159"/></g><path d="M160 268C161 280 156 290 132 300M240 268C239 280 244 290 268 300" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="george-jer"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z"/></clipPath><g class="now"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="var(--j)" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#george-jer)"><path d="M262 300C262 360 270 400 240 446H330V300Z" fill="var(--j2)"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="#fbf8f1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="var(--j2)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="#fbf8f1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="var(--j2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="was"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="var(--j)" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#george-jer)"><path d="M262 300C262 360 270 400 240 446H330V300Z" fill="var(--j2)"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="#fbf8f1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="var(--j2)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="#fbf8f1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="var(--j2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="face-all"><g transform="translate(200 0) scale(1 1)"><path d="M82 158C98 146 110 158 107 178 105 196 96 208 82 204Z" fill="#a06a47" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 170C97 168 99 178 93 188" fill="none" stroke="#835236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(200 0) scale(-1 1)"><path d="M82 158C98 146 110 158 107 178 105 196 96 208 82 204Z" fill="#a06a47" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 170C97 168 99 178 93 188" fill="none" stroke="#835236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="george-head"><path d="M119 160C116 98 152 68 200 68S284 98 281 160C281 218 262 294 200 297 138 294 119 218 119 160Z"/></clipPath><path d="M119 160C116 98 152 68 200 68S284 98 281 160C281 218 262 294 200 297 138 294 119 218 119 160Z" fill="#a06a47" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#george-head)"><path d="M262 60C276 130 270 210 236 300H300V60Z" fill="#835236"/><path d="M100 60H150C134 110 134 190 150 260H100Z" fill="#b98159"/></g><path d="M116 180C120 250 142 308 200 310 258 308 280 250 284 180L275 180C272 226 262 246 246 252 238 226 222 219 200 222 178 219 162 226 154 252 138 246 128 226 125 180Z" fill="#241b17" stroke="#14201f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 246C162 232 180 229 200 232 220 229 238 232 240 246 238 266 222 274 200 274S162 266 160 246Z" fill="#a06a47"/><path d="M178 268C190 263 210 263 222 268 220 288 180 288 178 268Z" fill="#241b17"/><path d="M288.6 168.0A13.8 13.8 0 0 0 289.6 143.4A13.8 13.8 0 0 0 284.2 119.4A13.7 13.7 0 0 0 272.7 97.7A13.6 13.6 0 0 0 256.0 80.0A13.6 13.6 0 0 0 235.3 67.4A13.5 13.5 0 0 0 212.0 60.8A13.5 13.5 0 0 0 188.0 60.8A13.5 13.5 0 0 0 164.7 67.4A13.6 13.6 0 0 0 144.0 80.0A13.6 13.6 0 0 0 127.3 97.7A13.7 13.7 0 0 0 115.8 119.4A13.8 13.8 0 0 0 110.4 143.4A13.8 13.8 0 0 0 111.4 168.0L114 188 125 190C124 156 127 138 137 126 160 116 240 116 263 126 273 138 276 156 275 190L286 188Z" fill="#241b17" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(140 108) rotate(-30)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(164 86) rotate(-14)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(200 78) rotate(0)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(236 86) rotate(14)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(260 108) rotate(30)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(182 106) rotate(-6)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(219 106) rotate(6)"><path d="M-8 4C-7-7 7-7 8 4" fill="none" stroke="#45342c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M170 245C184 256 214 258 234 240" fill="none" stroke="#14201f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 263C194 266 206 266 214 263" fill="none" stroke="#835236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 199C182 212 194 213 200 213S218 212 216 199" fill="none" stroke="#835236" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 210C196 214 204 214 209 210" fill="none" stroke="#14201f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="brows"><path d="M148 145C158 137 172 137 183 142" fill="none" stroke="#241b17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M217 142C228 137 242 137 252 145" fill="none" stroke="#241b17" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="eyes"><g class="lids"><g><ellipse cx="166" cy="170" rx="7.5" ry="9.5" fill="#14201f"/><circle cx="168.5" cy="166.5" r="2.6" fill="#fff"/></g><g class="eye-r"><ellipse cx="234" cy="170" rx="7.5" ry="9.5" fill="#14201f"/><circle cx="236.5" cy="166.5" r="2.6" fill="#fff"/></g></g><path class="wink" d="M223 172C229 164 240 164 246 172" fill="none" stroke="#14201f" stroke-width="6" stroke-linecap="round"/></g></g></svg></div>
+            <p class="big" aria-hidden="true"><b>Paul</b><b>George</b></p>
+            <p class="who">Paul George <span>No. 13</span></p>
+            <div class="stats"><p>On/off rating</p><ul>
+              <li style="--n:0">2022-23<i style="--v:6.6"></i><b>+6.6</b></li>
+              <li style="--n:1">2023-24<i style="--v:15.2"></i><b>+15.2</b></li>
+              <li style="--n:2">2024-25<i style="--v:4.2"></i><b>+4.2</b></li>
+              <li style="--n:3">2025-26<i style="--v:5.3"></i><b>+5.3</b></li>
+            </ul></div>
+          </div>
+        </div></div></div>
+        <ul class="picks" aria-label="Draft picks Boston got"><li class="first" style="--n:0">1st-rd pick</li><li class="first" style="--n:1">1st-rd pick</li><li style="--n:2">2nd-rd pick</li><li style="--n:3">2nd-rd pick</li></ul>
+        <p class="side p">Philadelphia</p>
+        <div class="tc brown"><div class="lift"><div class="flip">
+          <div class="front">
+            <div class="window"><svg class="bust" viewBox="0 45 400 380" role="img" aria-label="Illustration of Jaylen Brown: very short hair, a full beard and a big smile, in a plain blue Philadelphia jersey"><path d="M160 252C161 276 156 290 132 300 98 312 62 318 46 346 34 368 30 402 28 470H372C370 402 366 368 354 346 338 318 302 312 268 300 244 290 239 276 240 252Z" fill="#8f5d3f" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="brown-body"><path d="M160 252C161 276 156 290 132 300 98 312 62 318 46 346 34 368 30 402 28 470H372C370 402 366 368 354 346 338 318 302 312 268 300 244 290 239 276 240 252Z"/></clipPath><g clip-path="url(#brown-body)"><path d="M150 262C170 300 232 300 250 262L262 330 140 330Z" fill="#744830"/><path d="M28 446C34 380 40 350 62 334 58 370 60 410 58 446Z" fill="#a8714f"/></g><path d="M160 268C161 280 156 290 132 300M240 268C239 280 244 290 268 300" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="brown-jer"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z"/></clipPath><g class="now"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="var(--j)" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#brown-jer)"><path d="M262 300C262 360 270 400 240 446H330V300Z" fill="var(--j2)"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="#fbf8f1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="var(--j2)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="#fbf8f1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="var(--j2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="was"><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="var(--j)" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#brown-jer)"><path d="M262 300C262 360 270 400 240 446H330V300Z" fill="var(--j2)"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="#fbf8f1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 294C150 330 170 350 200 350 230 350 250 330 250 294" fill="none" stroke="var(--j2)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="#fbf8f1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 306C116 350 112 392 84 446M288 306C284 350 288 392 316 446" fill="none" stroke="var(--j2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M112 306C116 350 112 392 78 470H322C288 392 284 350 288 306L250 294C250 330 230 350 200 350 170 350 150 330 150 294Z" fill="none" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="face-all"><g transform="translate(200 0) scale(1 1)"><path d="M82 158C98 146 110 158 107 178 105 196 96 208 82 204Z" fill="#8f5d3f" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 170C97 168 99 178 93 188" fill="none" stroke="#744830" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(200 0) scale(-1 1)"><path d="M82 158C98 146 110 158 107 178 105 196 96 208 82 204Z" fill="#8f5d3f" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 170C97 168 99 178 93 188" fill="none" stroke="#744830" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="brown-head"><path d="M116 160C113 98 150 66 200 66S287 98 284 160C284 214 272 290 200 292 128 290 116 214 116 160Z"/></clipPath><path d="M116 160C113 98 150 66 200 66S287 98 284 160C284 214 272 290 200 292 128 290 116 214 116 160Z" fill="#8f5d3f" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#brown-head)"><path d="M262 60C276 130 270 210 236 300H300V60Z" fill="#744830"/><path d="M100 60H150C134 110 134 190 150 260H100Z" fill="#a8714f"/></g><path d="M114 174C112 246 134 318 200 320 266 318 288 246 286 174L275 172C274 200 266 214 250 220 234 210 216 209 200 213 184 209 166 210 150 220 134 214 126 200 125 172Z" fill="#1f1815" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 182C109 96 148 60 200 60S291 96 285 182L276 180C276 134 272 115 263 103 240 96 160 96 137 103 128 115 124 134 124 180Z" fill="#1f1815" stroke="#14201f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.5 170H123.500V190H115.500ZM276.5 170H284.500V190H276.500Z" fill="#1f1815"/><path d="M146 86C158 76 174 71 192 70" fill="none" stroke="#3b2d27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M157 236C182 243 218 243 243 236 240 266 222 279 200 279S160 266 157 236Z" fill="#7c2f2b" stroke="#14201f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 239.500C184 245 216 245 238 239.5 236 252 226 258 200 258S164 252 162 239.500Z" fill="#fffdf8"/><path d="M184 199C182 212 194 213 200 213S218 212 216 199" fill="none" stroke="#744830" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M191 210C196 214 204 214 209 210" fill="none" stroke="#14201f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="brows"><path d="M147 147C156 138 172 137 184 143" fill="none" stroke="#1f1815" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M216 143C228 137 244 138 253 147" fill="none" stroke="#1f1815" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="eyes"><g class="lids"><g><ellipse cx="166" cy="170" rx="7.5" ry="9.5" fill="#14201f"/><circle cx="168.5" cy="166.5" r="2.6" fill="#fff"/></g><g class="eye-r"><ellipse cx="234" cy="170" rx="7.5" ry="9.5" fill="#14201f"/><circle cx="236.5" cy="166.5" r="2.6" fill="#fff"/></g></g></g></g></svg></div>
+            <p class="big" aria-hidden="true"><b>Jaylen</b><b>Brown</b></p>
+            <p class="who">Jaylen Brown <span>No. 7</span></p>
+            <div class="stats"><p>On/off rating</p><ul>
+              <li style="--n:0">2022-23<i class="neg" style="--v:3.7"></i><b>−3.7</b></li>
+              <li style="--n:1">2023-24<i class="neg" style="--v:8"></i><b>−8</b></li>
+              <li style="--n:2">2024-25<i class="neg" style="--v:0.2"></i><b>−0.2</b></li>
+              <li style="--n:3">2025-26<i class="neg" style="--v:4.1"></i><b>−4.1</b></li>
+            </ul></div>
+          </div>
+        </div></div></div>
+      </figure>
     </div>
 
     <div class="scene short" data-scene><div class="scene-stage"><div class="wrap">
@@ -414,6 +593,37 @@
       </div>
     </div>
   </section>
+
+<!-- Scene: walk-scene.js. The last thing on the page: he heads home. -->
+<div class="stroll">
+  <div class="sun"></div>
+  <div class="him"><svg class="fig me walks" viewBox="-58 18 140 256" role="img" aria-label="The stick figure in headphones, walking off into the sunset and waving over his shoulder.">
+      <g data-j="root">
+        <g transform="translate(0 184)"><g data-j="thighL"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="shinL"><path d="M0 0c2 15-1 29 0 44"/><g transform="translate(0 44)"><g data-j="footL"><g><path d="M0 0c4 1 8 0 12 1"/></g></g></g></g></g></g>
+          <g data-j="thighR"><path d="M0 0c2 13-1 31 0 44"/><g transform="translate(0 44)"><g data-j="shinR"><path d="M0 0c-2 14 1 30 0 44"/><g transform="translate(0 44)"><g data-j="footR"><g data-j="_tap"><path d="M0 0c4 0 8-1 12 0"/></g></g></g></g></g></g></g>
+        <g transform="translate(0 184)"><g data-j="torso"><g transform="translate(0 -184)">
+          <path d="M-1 97c2 14-1 30 1 44-1 15 1 29 0 43"/>
+          <g transform="translate(0 116)"><g data-j="armL"><path d="M0 0c-2 13-3 26 0 40"/><g transform="translate(0 40)"><g data-j="foreL"><path d="M0 0c2 10 1 22 0 33"/><g transform="translate(0 34)"><g data-j="handL"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M4 1l5-2"/></g></g></g></g></g></g>
+          <g transform="translate(0 98)"><g data-j="head"><g data-j="_nod">
+            <path class="skin" d="M-2-59c17-1 29 11 29 28 0 18-12 30-29 30-16 0-28-12-28-29 0-16 11-28 28-29z"/>
+            <g data-j="_face"><g data-j="open"><g data-j="_look"><g class="blink"><circle class="dot" cx="-10" cy="-32" r="3.4"/><circle class="dot" cx="9" cy="-33" r="3.4"/></g></g></g>
+            <path class="thin" data-j="shut" d="M-15-33c2 4 7 4 9 0M5-34c2 4 7 4 9 0"/>
+            <path class="thin" data-j="smile" d="M-10-20c5 7 14 7 20-1"/>
+            <ellipse class="thin" data-j="oh" cx="0" cy="-17" rx="4" ry="5"/></g>
+            <path class="thin skin" d="M27-41c8-3 10 12 1 14"/>
+            <g class="phones"><path d="M-32-35c-1-22 13-35 31-35 18-1 31 13 30 34"/>
+              <path class="cup" d="M-32-40c-8-1-11 5-10 12 0 8 4 13 11 11z"/>
+              <g transform="translate(-1 -33)"><g data-j="cupR"><path class="cup" d="M30-8c8-1 11 5 11 12-1 8-5 13-11 11z"/></g></g></g>
+          </g></g></g>
+          <g transform="translate(0 116)"><g data-j="armR"><path d="M0 0c2 13 3 27 0 40"/><g transform="translate(0 40)"><g data-j="foreR"><path d="M0 0c-2 11-1 22 0 33"/><g transform="translate(0 34)"><g data-j="handR"><path class="skin thin" d="M-1-1c5-1 7 3 6 7-1 5-10 5-11 0-1-4 1-7 5-7z"/><path class="thin" d="M-4 1l-5-2"/></g></g></g></g></g></g>
+        </g></g></g>
+      </g>
+      <g class="notes" aria-hidden="true"><g style="--x:50px;--y:52px"><path class="thin" d="M4 0v-16l9 3"/><circle class="dot" cx="0" cy="0" r="4.2"/></g>
+        <g style="--x:-52px;--y:44px;--d:-.8s"><path class="thin" d="M4 0v-15M16-3v-15M4-15l12-3"/><circle class="dot" cx="0" cy="0" r="4"/><circle class="dot" cx="12" cy="-3" r="4"/></g>
+        <g style="--x:62px;--y:78px;--d:-1.6s"><path class="thin" d="M4 0v-16l9 3"/><circle class="dot" cx="0" cy="0" r="4.2"/></g></g>
+          </svg></div>
+  <button class="btn btn-line" type="button" hidden>Bring him back</button>
+</div>
 </main>
 
 <footer class="legal">

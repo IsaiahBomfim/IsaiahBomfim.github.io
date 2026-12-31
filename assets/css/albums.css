@@ -19,6 +19,18 @@
 .al-about .al-why{margin-top:10px;font-weight:600}
 @media (max-width:560px){.albums:not(.is-live) .al{grid-template-columns:minmax(0,1fr)}.albums:not(.is-live) .al-cover{max-width:300px;width:100%}}
 
+/* the top 10, one line per rating */
+.al-rank{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 72px;align-items:start;max-width:calc(1360px + 2*var(--gutter));margin-inline:auto;padding:clamp(56px,8vw,120px) var(--gutter)}
+.al-rank h3{font-size:clamp(2.2rem,5vw,4.6rem);line-height:1;font-weight:780;letter-spacing:-.03em}
+.al-rank dl{margin:0}
+.al-rank dl>div{display:grid;grid-template-columns:clamp(84px,11vw,150px) minmax(0,1fr);gap:0 16px;padding:16px 0;border-top:1px solid #3a3a48}
+.al-rank dt{grid-row:1/9;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;font-weight:780;font-variant-numeric:tabular-nums}
+.al-rank dt span{font-size:.9375rem;font-weight:500;color:#b9b9c8}
+.al-rank dd{grid-column:2;margin:0;padding-block:5px;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
+.al-rank dd b{font-size:1.1875rem;line-height:1.35}
+.al-rank dd span{color:#b9b9c8}
+@media (max-width:820px){.al-rank{grid-template-columns:minmax(0,1fr)}}
+
 /* the scene */
 .is-live{--al-h:calc(100vh - var(--nav));
   --size:min(40vw,calc(var(--al-h)*.54),520px);--info:min(400px,34vw);--gap:clamp(44px,5vw,76px);
