@@ -86,18 +86,19 @@
     },
 
     stack() {
-      // A card only sticks if all of it fits on screen; taller ones scroll normally.
+      // Cards only stack on wide screens, and only if all of the card fits. On a phone they're all
+      // different heights, so half-covered text would show behind the next one: they just scroll.
       const fit = () => all('.stack-item').forEach(item =>
-        item.classList.toggle('is-sticky', item.offsetHeight <= innerHeight - 84));
+        item.classList.toggle('is-sticky', innerWidth > 820 && item.offsetHeight <= innerHeight - 84));
+      fit();
       all('[data-stack]').forEach(stack => {
         const items = all('.stack-item', stack);
         items.forEach((item, i) => item.style.setProperty('--i', i));
         items.slice(0, -1).forEach((item, i) => {
-          gsap.to(item.querySelector('.stack-card'), { scale: .94, ease: 'none',
-            scrollTrigger: { trigger: items[i + 1], start: 'top 85%', end: 'top 15%', scrub: true } });
+          gsap.to(item.querySelector('.stack-card'), { scale: () => item.classList.contains('is-sticky') ? .94 : 1, ease: 'none',
+            scrollTrigger: { trigger: items[i + 1], start: 'top 85%', end: 'top 15%', scrub: true, invalidateOnRefresh: true } });
         });
       });
-      fit();
       ScrollTrigger.addEventListener('refreshInit', fit);
       return () => { ScrollTrigger.removeEventListener('refreshInit', fit); all('.stack-item').forEach(i => i.classList.remove('is-sticky')); };
     },
