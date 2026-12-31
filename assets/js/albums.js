@@ -17,38 +17,50 @@
     return node;
   };
 
-  const parts = albums.map((a, i) => {
+  const parts = albums.map(a => {
     const box = el('article', 'al');
-    box.style.setProperty('--dark', a.dark);
     box.style.setProperty('--color', a.color);
     const p = {
-      box, dark: el('div', 'al-dark'), color: el('div', 'al-color'),
-      slide: el('div', 'al-slide', a.title), about: el('div', 'al-about'),
-      cover: el('a', 'al-cover'), frame: el('span', 'al-frame'), cap: el('div', 'al-cap')
+      box, color: el('div', 'al-color'), slide: el('div', 'al-slide', a.title),
+      cover: el('a', 'al-cover'), frame: el('span', 'al-frame'), info: el('div', 'al-info'),
+      name: el('h3', '', a.title), by: el('p', 'al-by', `${a.artist}, ${a.year}`),
+      badge: el('a', 'al-badge'), about: el('div', 'al-about')
     };
-    [p.dark, p.color, p.slide, p.frame].forEach(n => n.setAttribute('aria-hidden', 'true'));
-    p.cover.style.setProperty('--i', i);
-    p.cover.href = a.link;
+    [p.color, p.slide, p.frame].forEach(n => n.setAttribute('aria-hidden', 'true'));
+    p.cover.href = p.badge.href = a.link;
     if (a.cover) {
-      const img = el('img');
-      img.src = a.cover; img.alt = `${a.title} album cover`;
-      img.width = img.height = 600; img.loading = 'lazy'; img.decoding = 'async';
+      const img = el('img'), at = n => a.cover.replace('{size}', `${n}x${n}`);
+      img.alt = `${a.title} by ${a.artist}, album cover`;
+      img.width = img.height = 600; img.decoding = 'async';
+      img.sizes = '(max-width:820px) 260px, 480px';
+      img.dataset.src = at(600); img.dataset.srcset = `${at(600)} 600w, ${at(1000)} 1000w`;
       p.cover.append(img);
     } else {
       p.cover.append(el('span', 'al-blank', 'Cover placeholder'));
-      p.cover.setAttribute('aria-label', `${a.title} on Apple Music`);
     }
     p.cover.append(p.frame);
-    p.cap.append(el('h3', '', a.title), el('p', '', `${a.artist}, ${a.year}`));
+    const badge = el('img');
+    badge.src = 'assets/img/listen-on-apple-music.svg'; badge.alt = `Listen to ${a.title} on Apple Music`;
+    badge.width = 141; badge.height = 41;
+    p.badge.append(badge);
     p.about.append(el('p', '', a.about));
     if (a.why) p.about.append(el('p', 'al-why', a.why));
-    box.append(p.dark, p.color, p.slide, p.cover, p.cap, p.about);
+    p.info.append(p.name, p.by, p.badge, p.about);
+    box.append(p.color, p.slide, p.cover, p.info);
     stage.append(box);
     return p;
   });
   section.hidden = false;
 
-  const SCREENS = 1.5, END = .3;                       // scroll per album, and a pause after the last
+  // Fetch the covers shortly before they're needed, and not at all if nobody scrolls this far.
+  const load = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    load.disconnect();
+    section.querySelectorAll('img[data-src]').forEach(img => { img.srcset = img.dataset.srcset; img.src = img.dataset.src; });
+  }, { rootMargin: '150% 0px' });
+  load.observe(section);
+
+  const SCREENS = .95, END = .3;                       // scroll per album, and a pause after the last
   const total = albums.length * SCREENS + END;
   let stop = null;
 
@@ -63,6 +75,7 @@
       const frames = [];
       let last = null;
       for (const [t, css] of steps) {
+        if (i + t > albums.length) break;                // nothing moves in the closing pause
         const offset = (i + t) * SCREENS / total;
         if (offset < 0 || offset > 1) { if (offset > 1) break; last = css; continue; }
         if (!frames.length && offset > 0) frames.push({ ...(last || css), offset: 0 });
@@ -77,51 +90,55 @@
     const o = opacity => ({ opacity });
     const move = (transform, opacity) => ({ transform, opacity });
 
+    // Covers sit in the center, then move to their dock (--dx, --dy in albums.css) to make room
+    // for the words: left of them on wide screens, above them on phones. The deck moves along.
+    const at = (dock, up, scale) => dock
+      ? `translate(var(--dx),calc(var(--dy) - ${up}%)) scale(${scale})`
+      : `translate(0px,calc(0px - ${up}%)) scale(${scale})`;
     parts.forEach((p, i) => {
       const first = i === 0, final = i === parts.length - 1;
-      if (!first) play(p.dark, i, [[0, o(0)], [.08, o(1)]]);
-      play(p.color, i, [[.56, o(0)], [.9, o(1)]]);
-      play(p.slide, i, [
-        [0, move('translate(38vw,-50%)', first ? 1 : 0)],
-        [.05, move('translate(calc(26vw - 12%),-50%)', 1)],
-        [.36, move('translate(calc(54vw - 86%),-50%)', 1)],
-        [.42, move('translate(calc(60vw - 100%),-50%)', 0)]]);
-      play(p.about, i, [[.4, o(0)], [.47, o(1)], [.6, o(1)], [.66, o(0)]]);
-      // Rise, hold, hide during the next title, then sit behind the next cover, and the one after.
+      const leave = steps => final ? [] : steps;
+      play(p.color, i, [[0, o(0)], [.24, o(1)]]);
       play(p.cover, i, [
-        [.6, move('translateY(100vh) scale(1)', 1)], [.82, move('translateY(0) scale(1)', 1)],
-        ...(final ? [] : [
-          [1, move('translateY(0) scale(1)', 1)], [1.07, move('translateY(0) scale(1)', 0)],
-          [1.6, move('translateY(0) scale(1)', 0)], [1.66, move('translateY(-4%) scale(.973)', 1)],
-          [1.82, move('translateY(-14%) scale(.9)', 1)], [2, move('translateY(-14%) scale(.9)', 1)],
-          [2.07, move('translateY(-14%) scale(.9)', 0)], [2.6, move('translateY(-14%) scale(.9)', 0)],
-          [2.66, move('translateY(-17%) scale(.876)', 1)], [2.82, move('translateY(-26%) scale(.81)', 1)],
-          [3, move('translateY(-26%) scale(.81)', 1)], [3.07, move('translateY(-26%) scale(.81)', 0)]])]);
-      play(p.frame, i, [[.7, move('scale(1.7)', 0)], [.88, move('scale(1)', 1)],
-        ...(final ? [] : [[1, move('scale(1)', 1)], [1.07, move('scale(1)', 0)]])]);
-      play(p.cap, i, [[.82, o(0)], [.9, o(1)], ...(final ? [] : [[1, o(1)], [1.05, o(0)]])]);
+        [0, move(`translate(0px,${first ? 55 : 100}vh) scale(1)`, 1)], [.18, move(at(0, 0, 1), 1)],
+        [.42, move(at(0, 0, 1), 1)], [.5, move(at(1, 0, 1), 1)],
+        ...leave([
+          [1.05, move(at(1, 0, 1), 1)], [1.18, move(at(0, 14, .9), 1)],
+          [1.42, move(at(0, 14, .9), 1)], [1.5, move(at(1, 14, .9), 1)],
+          [2, move(at(1, 14, .9), 1)], [2.18, move(at(0, 26, .81), 1)],
+          [2.42, move(at(0, 26, .81), 1)], [2.5, move(at(1, 26, .81), 1)],
+          [3, move(at(1, 26, .81), 1)], [3.12, move(at(0, 34, .76), 0)]])]);
+      play(p.frame, i, [[.06, move('scale(1.7)', 0)], [.22, move('scale(1)', 1)],
+        ...leave([[1, move('scale(1)', 1)], [1.08, move('scale(1)', 0)]])]);
+      play(p.slide, i, [
+        [.16, move('translateX(calc(46vw - 5%))', 0)], [.2, move('translateX(calc(42vw - 14%))', 1)],
+        [.4, move('translateX(calc(62vw - 90%))', 1)], [.44, move('translateX(calc(66vw - 99%))', 0)]]);
+      [p.name, p.by, p.about].forEach(n =>
+        play(n, i, [[.49, o(0)], [.54, o(1)], ...leave([[1, o(1)], [1.05, o(0)]])]));
+      // Apple's rules say not to animate the badge, so it switches on and off in place.
+      play(p.badge, i, [[.51, o(0)], [.51, o(1)], ...leave([[1.02, o(1)], [1.02, o(0)]])]);
     });
 
-    // Only the cover in the middle takes clicks. Markers along the track say which one that is.
+    // Only the album in the middle takes clicks. Markers along the track say which one that is.
     const marks = parts.map((p, i) => {
       const mark = el('i', 'al-mark');
-      mark.style.top = `calc(${(i + .74) * SCREENS} * var(--al-h) + var(--al-h) / 2)`;
-      mark.style.height = `calc(${i === parts.length - 1 ? 1 : .3 * SCREENS} * var(--al-h))`;
+      mark.style.top = `calc(${(i + .15) * SCREENS} * var(--al-h) + var(--al-h) / 2)`;
+      mark.style.height = `calc(${i === parts.length - 1 ? 2 : .85 * SCREENS} * var(--al-h))`;
       track.append(mark);
       return mark;
     });
     const current = new IntersectionObserver(list => list.forEach(e =>
-      parts[marks.indexOf(e.target)].cover.classList.toggle('is-current', e.isIntersecting)),
+      parts[marks.indexOf(e.target)].box.classList.toggle('is-current', e.isIntersecting)),
       { rootMargin: '-50% 0px -49% 0px' });
     marks.forEach(m => current.observe(m));
 
-    // Tabbing to a cover brings its moment on screen.
+    // Tabbing to a cover or badge brings its moment on screen.
     const span = () => track.offsetHeight - stage.offsetHeight;
     const topOf = () => track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
     const focus = e => {
-      const i = parts.findIndex(p => p.cover === e.target);
-      if (i >= 0 && e.target.matches(':focus-visible') && !e.target.classList.contains('is-current'))
-        scrollTo({ top: topOf() + (i + .94) * SCREENS / total * span(), behavior: 'instant' });
+      const i = parts.findIndex(p => p.box.contains(e.target));
+      if (i >= 0 && e.target.matches(':focus-visible'))
+        scrollTo({ top: topOf() + (i + .78) * SCREENS / total * span(), behavior: 'instant' });
     };
     stage.addEventListener('focusin', focus);
 
@@ -150,7 +167,7 @@
       removeEventListener('scroll', onScroll);
       stage.removeEventListener('focusin', focus);
       section.classList.remove('is-live', 'is-near');
-      parts.forEach(p => p.cover.classList.remove('is-current'));
+      parts.forEach(p => p.box.classList.remove('is-current'));
     };
   }
 
