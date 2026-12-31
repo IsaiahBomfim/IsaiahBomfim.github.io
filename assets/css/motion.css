@@ -3,7 +3,6 @@
    GSAP has loaded and the visitor hasn't asked for reduced motion.
 
    Component          Markup
-   Drifting columns   [data-drift] > .drift-col[data-speed] > .drift-track > .drift-set > img
    Sliding title      [data-slide] > .slide-line
    Section tint       [data-tint="#hex"] on a section
    Stacked cards      [data-stack] > .stack-item > .stack-card
@@ -13,18 +12,6 @@
                       Add class "short" when there's only a chart.
    Chart drawing      [data-draw] (data-draw=".75": done 75% through its scene) containing [data-draw-wipe] (revealed left to right)
                       and any [data-draw-note] (fades in once the line is drawn)             */
-
-/* ---- drifting columns ---- */
-.drift{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-inline:14px}
-.drift-col:nth-child(even){margin-top:-150px}
-.drift-col:nth-child(3){margin-top:-70px}
-.drift-set img{display:block;width:100%;height:auto;margin-bottom:14px;border-radius:10px;filter:grayscale(1)}
-.motion .drift-track{animation:drift var(--drift-time,70s) linear infinite;will-change:transform}
-.motion .drift-col:nth-child(even) .drift-track{animation-direction:reverse}
-.motion .drift.is-paused .drift-track,.motion .drift.is-offscreen .drift-track{animation-play-state:paused}
-@keyframes drift{to{transform:translateY(-50%)}}
-@media (max-width:900px){.drift{grid-template-columns:repeat(4,minmax(0,1fr))}.drift-col:nth-child(n+5){display:none}}
-@media (max-width:600px){.drift{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-inline:10px}.drift-col:nth-child(n+4){display:none}.drift-set img{margin-bottom:10px}}
 
 /* ---- sliding title ---- */
 .slide{overflow:clip;margin:0}

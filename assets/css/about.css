@@ -20,7 +20,8 @@
 .post+.post{margin-top:28px}
 .post .when{margin-top:2px}
 .sec .post ul{margin-top:12px;padding-left:1.15em;list-style:disc;display:grid;gap:8px;max-width:64ch}
-.resume .btn-soon{background:none;color:var(--ink);margin-top:28px}
+.resume .btn-pdf{background:var(--ink);color:#f3f6f5;margin-top:28px}
+.resume .btn-pdf:hover{background:#35504c}
 
 .contact{background:var(--night);color:#f3f6f5}
 .contact .side p{margin-top:18px;max-width:34ch;font-size:1.125rem}

@@ -38,58 +38,27 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Resume buttons: when the clean PDF is ready, change each <span class="btn btn-soon"> into
-     <a class="btn btn-solid" href="resume.pdf">Resume</a> (three places: here, the hero and the Resume section). -->
 <header class="nav">
   <a class="nav-name" href="#top">Isaiah <span>Bomfim</span></a>
   <nav class="nav-links" aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
-  <span class="btn btn-soon">Resume (<span class="wide">coming&nbsp;</span>soon)</span>
+  <a class="btn btn-solid" href="isaiah-bomfim-resume.pdf">Resume PDF</a>
   <details class="nav-menu"><summary>Menu</summary><nav class="nav-links" aria-label="Menu"><a href="#projects">Projects</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></details>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <!-- Swap each placeholder for a real screenshot by changing its src, width and height. -->
-    <div class="drift" id="wall" data-drift aria-hidden="true">
-      <div class="drift-col" data-speed="80" data-scroll="5"><div class="drift-track"><div class="drift-set">
-        <img src="assets/img/placeholder-brewed-briefing.svg" alt="" width="400" height="520">
-        <img src="assets/img/placeholder-nba-on-off.svg" alt="" width="400" height="320">
-        <img src="assets/img/placeholder-brewed-finder.svg" alt="" width="400" height="440">
-        <img src="assets/img/placeholder-m340i-curve.svg" alt="" width="400" height="320">
-      </div></div></div>
-      <div class="drift-col" data-speed="64" data-scroll="9"><div class="drift-track"><div class="drift-set">
-        <img src="assets/img/placeholder-nba-overview.svg" alt="" width="400" height="300">
-        <img src="assets/img/placeholder-brewed-brain.svg" alt="" width="400" height="400">
-        <img src="assets/img/placeholder-m340i-form.svg" alt="" width="400" height="460">
-        <img src="assets/img/placeholder-brewed-outreach.svg" alt="" width="400" height="340">
-      </div></div></div>
-      <div class="drift-col" data-speed="95" data-scroll="4"><div class="drift-track"><div class="drift-set">
-        <img src="assets/img/placeholder-nba-shot-mix.svg" alt="" width="400" height="400">
-        <img src="assets/img/placeholder-m340i-verdict.svg" alt="" width="400" height="300">
-        <img src="assets/img/placeholder-brewed-warmth.svg" alt="" width="400" height="360">
-        <img src="assets/img/placeholder-albums.svg" alt="" width="400" height="400">
-      </div></div></div>
-      <div class="drift-col" data-speed="70" data-scroll="8"><div class="drift-track"><div class="drift-set">
-        <img src="assets/img/placeholder-m340i-curve.svg" alt="" width="400" height="320">
-        <img src="assets/img/placeholder-brewed-briefing.svg" alt="" width="400" height="520">
-        <img src="assets/img/placeholder-nba-on-off.svg" alt="" width="400" height="320">
-        <img src="assets/img/placeholder-brewed-finder.svg" alt="" width="400" height="440">
-      </div></div></div>
-      <div class="drift-col" data-speed="86" data-scroll="6"><div class="drift-track"><div class="drift-set">
-        <img src="assets/img/placeholder-brewed-outreach.svg" alt="" width="400" height="340">
-        <img src="assets/img/placeholder-m340i-form.svg" alt="" width="400" height="460">
-        <img src="assets/img/placeholder-albums.svg" alt="" width="400" height="400">
-        <img src="assets/img/placeholder-nba-overview.svg" alt="" width="400" height="300">
-      </div></div></div>
-    </div>
-    <button class="btn btn-line hero-pause" type="button" data-drift-pause="wall">Pause motion</button>
-    <div class="hero-copy">
+    <div class="hero-in">
       <h1><span>Isaiah</span> <span>Bomfim</span></h1>
+      <!-- Artwork from the Brewed landing page, not an app screenshot. -->
+      <a class="hero-pic" href="https://isaiahbomfim.github.io/brewed/"><img src="assets/img/brewed-hero-960.webp" width="2000" height="1250" fetchpriority="high"
+        srcset="assets/img/brewed-hero-640.webp 640w, assets/img/brewed-hero-960.webp 960w, assets/img/brewed-hero-1400.webp 1400w, assets/img/brewed-hero-2000.webp 2000w"
+        sizes="(max-width: 820px) 90vw, 45vw"
+        alt="Brewed, my networking app: a coffee mug shaped like a speech bubble and the line Keep your network warm, over a dim wall of made-up contacts, events and internships. Opens the Brewed page."></a>
       <div class="hero-row">
         <p>Sophomore data analytics &amp; AI major who likes turning raw data into decisions worth arguing about.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#contact">Contact</a>
-          <span class="btn btn-soon">Resume (coming soon)</span>
+          <a class="btn btn-line" href="isaiah-bomfim-resume.pdf">Resume</a>
         </div>
       </div>
     </div>
@@ -371,7 +340,7 @@
     <div class="wrap split">
       <div>
         <h2 id="resume-title">Resume</h2>
-        <span class="btn btn-soon">PDF coming soon</span>
+        <a class="btn btn-pdf" href="isaiah-bomfim-resume.pdf">Open the PDF</a>
       </div>
       <div class="history">
         <section aria-labelledby="edu"><p class="kind" id="edu">Education</p>
@@ -399,11 +368,10 @@
       <div class="side">
         <h2 id="contact-title">Contact</h2>
         <p>Send me a message here, or find me on these if you'd rather skip the form.</p>
-        <!-- When the clean PDF is ready, point Resume at resume.pdf. -->
         <ul class="reach">
           <li><a href="https://www.linkedin.com/in/isaiah-bomfim">LinkedIn</a></li>
           <li><a href="https://github.com/IsaiahBomfim">GitHub</a></li>
-          <li><a href="#resume">Resume</a></li>
+          <li><a href="isaiah-bomfim-resume.pdf">Resume (PDF)</a></li>
         </ul>
       </div>
       <div>

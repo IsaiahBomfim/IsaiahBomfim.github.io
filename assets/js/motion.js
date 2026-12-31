@@ -42,30 +42,6 @@
       return () => { ScrollTrigger.removeEventListener('refreshInit', fit); all('[data-scene]').forEach(s => s.classList.remove('is-pinned')); };
     },
 
-    drift() {
-      const undo = all('[data-drift]').map(wall => {
-        const copies = all('.drift-col', wall).map(col => {
-          const track = col.querySelector('.drift-track');
-          const copy = track.firstElementChild.cloneNode(true);
-          track.append(copy);
-          col.style.setProperty('--drift-time', (col.dataset.speed || 70) + 's');
-          gsap.to(col, { yPercent: -(col.dataset.scroll || 6), ease: 'none',
-            scrollTrigger: { trigger: wall, start: 'top top', end: 'bottom top', scrub: true } });
-          return copy;
-        });
-        const seen = new IntersectionObserver(([e]) => wall.classList.toggle('is-offscreen', !e.isIntersecting));
-        seen.observe(wall);
-        const button = document.querySelector(`[data-drift-pause="${wall.id}"]`);
-        const toggle = () => {
-          const paused = wall.classList.toggle('is-paused');
-          button.textContent = paused ? 'Play motion' : 'Pause motion';
-        };
-        button?.addEventListener('click', toggle);
-        return () => { copies.forEach(c => c.remove()); seen.disconnect(); button?.removeEventListener('click', toggle); };
-      });
-      return () => undo.forEach(f => f());
-    },
-
     slide() {
       all('[data-slide]').forEach(box => {
         const line = box.querySelector('.slide-line');
