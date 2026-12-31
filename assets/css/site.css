@@ -1,0 +1,88 @@
+:root{--ink:#14201f;--paper:#f3f6f5;--night:#0d1413;--gutter:max(5vw,20px);--nav:64px;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html:not(.motion){scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #e8813a;outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:#fff;color:#000;padding:12px 18px;border-radius:8px}
+.skip:focus{top:10px}
+.wrap{padding-inline:var(--gutter);max-width:calc(1360px + 2*var(--gutter));margin-inline:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:999px;border:2px solid transparent;font:600 1rem/1.2 var(--font);text-decoration:none;cursor:pointer}
+.btn-solid{background:#f3f6f5;color:#0d1413}
+.btn-solid:hover{background:#cfe3df}
+.btn-line{border-color:#f3f6f5;color:#f3f6f5;background:rgba(13,20,19,.6)}
+.btn-line:hover{background:#f3f6f5;color:#0d1413}
+.btn-soon{cursor:default;border:2px dashed currentColor;background:rgba(13,20,19,.6);color:#d5dedc}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:flex;align-items:center;gap:8px;padding-inline:var(--gutter);background:var(--night);color:#f3f6f5}
+.nav-name{font-weight:700;text-decoration:none;margin-right:auto;padding-block:10px;white-space:nowrap}
+.nav-links{display:flex}
+.nav-links a{padding:12px 14px;text-decoration:none;font-weight:500}
+.nav-links a:hover,.nav-links a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+.nav .btn{min-height:44px;padding:6px 16px;font-size:.9375rem;white-space:nowrap}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding-inline:10px;font-weight:600}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu .nav-links{position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;min-width:190px;padding:8px;background:var(--night);border:1px solid #42504e;border-radius:12px}
+@media (max-width:820px){.nav>.nav-links{display:none}.nav-menu{display:block}}
+@media (max-width:480px){.nav .wide{display:none}.nav{gap:4px}.nav .btn{padding-inline:14px}}
+@media (max-width:350px){.nav-name span{display:none}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#f3f6f5;min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));display:flex;align-items:flex-end}
+.hero .drift{z-index:-2;opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,20,19,.97) 0%,rgba(13,20,19,.86) 34%,rgba(13,20,19,.35) 66%,rgba(13,20,19,.05) 100%)}
+.hero-copy{width:100%;padding:38vh var(--gutter) clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(3.4rem,12.4vw,12rem);line-height:.86;font-weight:800;font-stretch:112%;letter-spacing:-.035em;margin-left:-.04em}
+/* two lines until the name fits on one, so it doesn't jump when the font loads */
+@media (max-width:1639px){.hero h1 span{display:block}}
+.hero-row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-top:clamp(20px,3vw,40px)}
+.hero-row p{max-width:33ch;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.38}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-pause{position:absolute;right:var(--gutter);top:18px;min-height:44px;padding:6px 16px;font-size:.9375rem;display:none}
+.motion .hero-pause{display:inline-flex}
+
+/* intro: a soft wash that ends in the first chapter's colour */
+.intro{padding-block:clamp(88px,13vw,200px);background:linear-gradient(172deg,#cfe3e6 0%,#e6e6e2 48%,#efe2cd 100%)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 72px;align-items:start}
+.intro h2{font-size:clamp(2.4rem,5.2vw,5rem);line-height:.98;font-weight:780;letter-spacing:-.035em}
+.intro p{font-size:clamp(1.3rem,2.15vw,2rem);line-height:1.4;font-weight:500;letter-spacing:-.008em;text-wrap:pretty}
+@media (max-width:820px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* chapters */
+.chapter{padding-block:clamp(72px,11vw,170px)}
+.chapter-title{font-size:clamp(5rem,19vw,20rem);line-height:.95;font-weight:800;font-stretch:118%;letter-spacing:-.04em;padding-block:.06em}
+html:not(.motion) .chapter-title{font-size:clamp(2.6rem,8vw,7rem)}
+.chapter-lede{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 72px;align-items:end;margin-block:clamp(28px,4vw,64px) clamp(40px,6vw,96px)}
+.chapter-lede .big{font-size:clamp(1.4rem,2.6vw,2.35rem);line-height:1.24;font-weight:600;letter-spacing:-.012em;text-wrap:pretty}
+.chapter-lede .side{max-width:42ch}
+
+/* story cards: words one side, picture the other */
+.stack-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:28px;overflow:hidden;min-height:min(620px,calc(100vh - 130px));background:var(--card);color:var(--on-card)}
+.card-copy{padding:clamp(24px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.card-copy h3{font-size:clamp(1.85rem,3.6vw,3.5rem);line-height:1.02;font-weight:750;letter-spacing:-.028em}
+.card-copy p{max-width:44ch}
+.card-pic{display:grid;align-items:center;padding:clamp(20px,3.4vw,52px);background:var(--pic)}
+@media (max-width:820px){.stack-card{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:20px}.card-copy{gap:12px;padding:22px 22px 18px}.card-copy h3{font-size:1.7rem}.card-copy p{line-height:1.5}.chapter-lede{grid-template-columns:minmax(0,1fr)}}
+
+.shot{margin:clamp(40px,6vw,96px) 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:24px}
+.shot figcaption{margin-top:12px;font-size:.9375rem}
+
+/* a project chapter's own colours: set --bg, --fg, --soft and --rule on the section */
+.project{background-color:var(--bg);color:var(--fg)}
+.project-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:center;margin-top:clamp(40px,6vw,88px);padding-top:28px;border-top:1px solid var(--rule)}
+.project-end p{max-width:62ch;color:var(--soft)}
+@media (max-width:820px){.project-end{grid-template-columns:minmax(0,1fr)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.legal{padding:24px var(--gutter);font-size:.8125rem;line-height:1.5}
