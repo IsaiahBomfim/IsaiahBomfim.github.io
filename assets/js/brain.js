@@ -154,7 +154,9 @@ function makeNetwork() {
 
 // Setup. Without motion the network is drawn once, complete and still. With it, scrolling adds
 // people and the button stops the turning.
-(() => {
+// Safari can run this file before the CSS counts, when the colors above are still empty and every
+// dot comes out black, so wait until everything has loaded.
+(start => document.readyState === "complete" ? start() : addEventListener("load", start))(() => {
   const box = document.querySelector(".graph");
   if (!box) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -172,4 +174,4 @@ function makeNetwork() {
   const update = ({ progress }) => network.grow(Math.min(1, progress / .8));
   network.grow(0);
   ScrollTrigger.create({ trigger: box.closest("[data-scene]"), start: "top 60%", end: "bottom bottom", onUpdate: update, onRefresh: update });
-})();
+});
