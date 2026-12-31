@@ -17,6 +17,24 @@
     return node;
   };
 
+  const artwork = a => {
+    if (!a.cover) return el('span', 'al-blank', 'Cover placeholder');
+    const img = el('img'), at = n => a.cover.replace('{size}', `${n}x${n}`);
+    img.alt = `${a.title} by ${a.artist}, album cover`;
+    img.width = img.height = 600; img.decoding = 'async';
+    img.sizes = '(max-width:820px) 260px, 480px';
+    img.dataset.src = at(600); img.dataset.srcset = `${at(600)} 600w, ${at(1000)} 1000w`;
+    return img;
+  };
+  const badgeLink = (href, alt) => {
+    const link = el('a', 'al-badge'), img = el('img');
+    link.href = href;
+    img.src = 'assets/img/listen-on-apple-music.svg'; img.alt = alt;
+    img.width = 141; img.height = 41;
+    link.append(img);
+    return link;
+  };
+
   const parts = albums.map(a => {
     const box = el('article', 'al');
     box.style.setProperty('--color', a.color);
@@ -24,25 +42,11 @@
       box, color: el('div', 'al-color'), slide: el('div', 'al-slide', a.title),
       cover: el('a', 'al-cover'), frame: el('span', 'al-frame'), info: el('div', 'al-info'),
       name: el('h3', '', a.title), by: el('p', 'al-by', `${a.artist}, ${a.year}`),
-      badge: el('a', 'al-badge'), about: el('div', 'al-about')
+      badge: badgeLink(a.link, `Listen to ${a.title} on Apple Music`), about: el('div', 'al-about')
     };
     [p.color, p.slide, p.frame].forEach(n => n.setAttribute('aria-hidden', 'true'));
-    p.cover.href = p.badge.href = a.link;
-    if (a.cover) {
-      const img = el('img'), at = n => a.cover.replace('{size}', `${n}x${n}`);
-      img.alt = `${a.title} by ${a.artist}, album cover`;
-      img.width = img.height = 600; img.decoding = 'async';
-      img.sizes = '(max-width:820px) 260px, 480px';
-      img.dataset.src = at(600); img.dataset.srcset = `${at(600)} 600w, ${at(1000)} 1000w`;
-      p.cover.append(img);
-    } else {
-      p.cover.append(el('span', 'al-blank', 'Cover placeholder'));
-    }
-    p.cover.append(p.frame);
-    const badge = el('img');
-    badge.src = 'assets/img/listen-on-apple-music.svg'; badge.alt = `Listen to ${a.title} on Apple Music`;
-    badge.width = 141; badge.height = 41;
-    p.badge.append(badge);
+    p.cover.href = a.link;
+    p.cover.append(artwork(a), p.frame);
     p.about.append(el('p', '', a.about));
     if (a.why) p.about.append(el('p', 'al-why', a.why));
     p.info.append(p.name, p.by, p.badge, p.about);
@@ -50,6 +54,20 @@
     stage.append(box);
     return p;
   });
+  // The closing row: every cover once more, side by side. Only the scroll scene shows it, since
+  // the plain list already has them all together.
+  const row = el('div', 'al-row'), rowCovers = el('div', 'al-row-covers');
+  row.style.setProperty('--n', albums.length);
+  const rowLinks = albums.map(a => {
+    const link = el('a');
+    link.href = a.link;
+    link.append(artwork(a));
+    rowCovers.append(link);
+    return link;
+  });
+  const rowBadge = badgeLink('https://music.apple.com/us/', 'Listen on Apple Music');
+  row.append(rowCovers, rowBadge);
+  stage.append(row);
   section.hidden = false;
 
   // Fetch the covers shortly before they're needed, and not at all if nobody scrolls this far.
@@ -60,7 +78,7 @@
   }, { rootMargin: '150% 0px' });
   load.observe(section);
 
-  const SCREENS = .95, END = .3;                       // scroll per album, and a pause after the last
+  const SCREENS = .92, END = .65;                      // scroll per album, and for the closing row
   const total = albums.length * SCREENS + END;
   let stop = null;
 
@@ -71,11 +89,16 @@
     const timeline = hasTimeline ? new ViewTimeline({ subject: track, axis: 'block' }) : null;
 
     // steps: [album time, styles]. Album time 0 to 1 is this album's turn, 1 to 2 the next one's.
-    const play = (node, i, steps) => {
+    // exit: the same, counted from the start of the closing row, for whatever is still showing.
+    const count = albums.length;
+    const play = (node, i, steps, exit) => {
       const frames = [];
+      if (exit) {
+        steps = steps.filter(([t]) => i + t <= count);
+        steps.push([count - i, steps[steps.length - 1][1]], ...exit.map(([t, css]) => [count - i + t, css]));
+      }
       let last = null;
       for (const [t, css] of steps) {
-        if (i + t > albums.length) break;                // nothing moves in the closing pause
         const offset = (i + t) * SCREENS / total;
         if (offset < 0 || offset > 1) { if (offset > 1) break; last = css; continue; }
         if (!frames.length && offset > 0) frames.push({ ...(last || css), offset: 0 });
@@ -96,39 +119,45 @@
       ? `translate(var(--dx),calc(var(--dy) - ${up}%)) scale(${scale})`
       : `translate(0px,calc(0px - ${up}%)) scale(${scale})`;
     parts.forEach((p, i) => {
-      const first = i === 0, final = i === parts.length - 1;
-      const leave = steps => final ? [] : steps;
+      const first = i === 0;
       play(p.color, i, [[0, o(0)], [.24, o(1)]]);
       play(p.cover, i, [
         [0, move(`translate(0px,${first ? 55 : 100}vh) scale(1)`, 1)], [.18, move(at(0, 0, 1), 1)],
         [.42, move(at(0, 0, 1), 1)], [.5, move(at(1, 0, 1), 1)],
-        ...leave([
-          [1.05, move(at(1, 0, 1), 1)], [1.18, move(at(0, 14, .9), 1)],
-          [1.42, move(at(0, 14, .9), 1)], [1.5, move(at(1, 14, .9), 1)],
-          [2, move(at(1, 14, .9), 1)], [2.18, move(at(0, 26, .81), 1)],
-          [2.42, move(at(0, 26, .81), 1)], [2.5, move(at(1, 26, .81), 1)],
-          [3, move(at(1, 26, .81), 1)], [3.12, move(at(0, 34, .76), 0)]])]);
+        [1.05, move(at(1, 0, 1), 1)], [1.18, move(at(0, 14, .9), 1)],
+        [1.42, move(at(0, 14, .9), 1)], [1.5, move(at(1, 14, .9), 1)],
+        [2, move(at(1, 14, .9), 1)], [2.18, move(at(0, 26, .81), 1)],
+        [2.42, move(at(0, 26, .81), 1)], [2.5, move(at(1, 26, .81), 1)],
+        [3, move(at(1, 26, .81), 1)], [3.12, move(at(0, 34, .76), 0)]],
+        [[.14, move(at(0, 0, .6), 0)]]);
       play(p.frame, i, [[.06, move('scale(1.7)', 0)], [.22, move('scale(1)', 1)],
-        ...leave([[1, move('scale(1)', 1)], [1.08, move('scale(1)', 0)]])]);
+        [1, move('scale(1)', 1)], [1.08, move('scale(1)', 0)]]);
       play(p.slide, i, [
         [.16, move('translateX(calc(46vw - 5%))', 0)], [.2, move('translateX(calc(42vw - 14%))', 1)],
         [.4, move('translateX(calc(62vw - 90%))', 1)], [.44, move('translateX(calc(66vw - 99%))', 0)]]);
       [p.name, p.by, p.about].forEach(n =>
-        play(n, i, [[.49, o(0)], [.54, o(1)], ...leave([[1, o(1)], [1.05, o(0)]])]));
+        play(n, i, [[.49, o(0)], [.54, o(1)], [1, o(1)], [1.05, o(0)]]));
       // Apple's rules say not to animate the badge, so it switches on and off in place.
-      play(p.badge, i, [[.51, o(0)], [.51, o(1)], ...leave([[1.02, o(1)], [1.02, o(0)]])]);
+      play(p.badge, i, [[.51, o(0)], [.51, o(1)], [1.02, o(1)], [1.02, o(0)]]);
     });
+    // The row deals out from the center, then holds.
+    rowLinks.forEach((link, i) => play(link, count, [
+      [.06, move(`translateX(calc(${(count - 1) / 2 - i} * (100% + var(--row-gap)))) scale(1.25)`, 0)],
+      [.14, move(`translateX(calc(${((count - 1) / 2 - i) * .6} * (100% + var(--row-gap)))) scale(1.15)`, 1)],
+      [.28, move('translateX(calc(0 * (100% + var(--row-gap)))) scale(1)', 1)]]));
+    play(rowBadge, count, [[.28, o(0)], [.28, o(1)]]);
 
-    // Only the album in the middle takes clicks. Markers along the track say which one that is.
-    const marks = parts.map((p, i) => {
+    // Only what's showing takes clicks. Markers along the track say which album, or the row, that is.
+    const stops = [...parts.map(p => p.box), row];
+    const marks = stops.map((box, i) => {
       const mark = el('i', 'al-mark');
       mark.style.top = `calc(${(i + .15) * SCREENS} * var(--al-h) + var(--al-h) / 2)`;
-      mark.style.height = `calc(${i === parts.length - 1 ? 2 : .85 * SCREENS} * var(--al-h))`;
+      mark.style.height = `calc(${i === count ? 2 : .85 * SCREENS} * var(--al-h))`;
       track.append(mark);
       return mark;
     });
     const current = new IntersectionObserver(list => list.forEach(e =>
-      parts[marks.indexOf(e.target)].box.classList.toggle('is-current', e.isIntersecting)),
+      stops[marks.indexOf(e.target)].classList.toggle('is-current', e.isIntersecting)),
       { rootMargin: '-50% 0px -49% 0px' });
     marks.forEach(m => current.observe(m));
 
@@ -136,9 +165,9 @@
     const span = () => track.offsetHeight - stage.offsetHeight;
     const topOf = () => track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
     const focus = e => {
-      const i = parts.findIndex(p => p.box.contains(e.target));
+      const i = stops.findIndex(box => box.contains(e.target));
       if (i >= 0 && e.target.matches(':focus-visible'))
-        scrollTo({ top: topOf() + (i + .78) * SCREENS / total * span(), behavior: 'instant' });
+        scrollTo({ top: topOf() + (i + (i === count ? .45 : .78)) * SCREENS / total * span(), behavior: 'instant' });
     };
     stage.addEventListener('focusin', focus);
 
@@ -167,7 +196,7 @@
       removeEventListener('scroll', onScroll);
       stage.removeEventListener('focusin', focus);
       section.classList.remove('is-live', 'is-near');
-      parts.forEach(p => p.box.classList.remove('is-current'));
+      stops.forEach(box => box.classList.remove('is-current'));
     };
   }
 
