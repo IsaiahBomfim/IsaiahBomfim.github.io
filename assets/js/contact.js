@@ -3,7 +3,7 @@
    be visible in page code: it can only send mail to you, not read anything. Never paste a Web3Forms
    API key or a password here. While it's empty, the form shows its "didn't send" message. */
 (() => {
-  const ACCESS_KEY = '';
+  const ACCESS_KEY = '4de5ac30-4825-4c9f-b6a0-5e0bea71ee53';
   const MAX = 2000;
   const HINTS = {
     'Say hi': "What's on your mind?",
