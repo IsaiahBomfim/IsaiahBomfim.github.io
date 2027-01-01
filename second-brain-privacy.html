@@ -46,8 +46,9 @@
 <ul>
   <li><strong>Gmail:</strong> Brewed looks for LinkedIn emails, school emails and emails about job applications in my account. It saves the sender, subject, date, up to 4,000 characters of the text, and a short summary with any reply, event or deadline it finds. It can send email too, but only the morning briefing, and only to me.</li>
   <li><strong>Contacts:</strong> names, emails, companies, roles, LinkedIn links, how we met, when we last talked, topics, and notes I write. Some come from my emails and some from my LinkedIn connections file.</li>
-  <li><strong>People I'd like to meet:</strong> name, company, role, details I add, and a work email if I have one or look one up.</li>
+  <li><strong>People I'd like to meet:</strong> name, company, role, details I add, and a work email if I have one or look one up. Also the messages Claude drafts to them, my edits, and the date I sent one.</li>
   <li><strong>Applications and my profile:</strong> roles, statuses, deadlines and notes, plus my school, skills and experience. If I upload my resume, Claude reads it and the file isn't saved.</li>
+  <li><strong>How I write:</strong> a short profile of me and a few emails I've sent, so drafts sound like me.</li>
   <li><strong>Morning briefings:</strong> a copy of each one.</li>
 </ul>
 <p>Brewed's use of information received from Google Workspace scopes, such as Gmail, will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -57,7 +58,7 @@
   <div><dt>Google</dt><dd>Signs people in. Gmail is used for my account only. Fonts in the app also load from Google.</dd></div>
   <div><dt>Streamlit</dt><dd>Hosts the app, including the demo.</dd></div>
   <div><dt>Supabase</dt><dd>Hosts the database that holds everything listed above as saved.</dd></div>
-  <div><dt>Claude, by Anthropic</dt><dd>My data only. It reads my emails, contact details and notes to write summaries, topics and message drafts, and compares internships with my profile. The demo never uses it.</dd></div>
+  <div><dt>Claude, by Anthropic</dt><dd>My data only. It reads my emails, contact details, notes and writing samples to write summaries, topics and message drafts, and compares internships with my profile. The demo never uses it.</dd></div>
   <div><dt>GitHub</dt><dd>Runs the morning briefing, so my emails pass through its computers while it works. The run's logs are written to leave out names, email addresses and message text.</dd></div>
   <div><dt>Hunter</dt><dd>Finds work emails for people I'd like to meet. It gets their name and their company's name or website.</dd></div>
   <div><dt>ntfy</dt><dd>Sends alerts to my phone. They have counts, times and error types, never names or message text.</dd></div>
